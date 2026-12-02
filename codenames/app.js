@@ -2,6 +2,33 @@ const SAMPLE_WORDS = parseWords(`
 White, black, red, purple, brown, blue, green, silver, gold, pink, purple, orange, yellow, wood, glass, metal, rock, stone, silk, cotton, washing machine, fridge, sofa, table, chair, curtains, window, house, chimney, door, floor, carpet, roof, lawn, driveway, sidewalk, hose, sink, toilet, shower, bedroom, mirror, faucet, oven, stove, microwave, tv, dvd, vcr, xbox, playstation, direcTV, remote control, pillow, blanket, dresser, toothpaste, brush, soap, shampoo, toothbrush, razor, medicine, pills, comb, cologne, perfume, hairspray, q-tip, glasses, contact lens, shoe, sock, boot, skirt, pants, shorts, t-shirt, dress, hat, sunglasses, ring, necklace, bracelet, watch, clock, jacket, helmet, goggles, wallet, purse, books, fireplace, lamp, picture, artwork, record player, vinyl, vase, flowers, plant, garden, candle, bar, liquor, beer, whiskey, tequila, vodka, gin, wine, toaster, garbage, fork, knife, spoon, spatula, pot, pan, coffee, milk, mustard, ketchup, mayo, water, butter, eggs, soda, coke, La croix, toast, cereal, salt, pepper, cupboard, toolbox, hammer, saw, screwdriver, nail, ruler, glue, tape, rice, beans, fish, tuna, breasts, penis, nose, mouth, eyes, ears, hair, neck, arm, hand, foot, fingers, toes, butt, underwear, bra, broom, vacuum, towel, detergent, flashlight, sleeping bag, tent, batteries, lighter, matches, mail, button, motorcycle, car, bus, boat, airplane, bike, baby, child, adult, mom, dad, diaper, fire, tornado, earthquake, hurricane, space, stars, sun, moon, planet, comet, asteroid, dinosaur, cow, pig, dog, cat, mouse, bear, chicken, turkey, horse, farm, tractor, train, ship, game, sword, gun, lightsaber, Santa, elf, Christmas, sleigh, toys, cookies, ice cream, dessert, dinner, lunch, breakfast, bacon, potato, tomato, apple, banana, lemon, carrot, peas, sugar, flour, cinnamon, California, Texas, New York, Washington, Oregon, Florida, Boston, Los Angeles, Hollywood, San Francisco, Detroit, Chicago, Canada, America, Mexico, Brazil, Ireland, London, Paris, France, Russia, China, Japan, China, Rome, Italy, Australia, New Zealand, Alaska, Hawaii, mountain, hills, waterfall, river, lake, ocean, desk, computer, iPhone, iPad, keyboard, suitcase, headphones, guitar, drums, flute, piano, cloud, sky, rain, hail, snow, snowman, sewer, clown, lion, tiger, popcorn, trapeze, circus, tree, bush, thorn, rose, eagle, bat, football, basketball, soccer, tennis, baseball, cricket, swimming pool, hot tub, slide, swing set, fountain, street, traffic light, boxing, wrestling, gloves, mustache, beard, wig, powder, make-up, lipstick, hospital, school, store, market, gas station, tank, jet, war, soldier, president, congress, senator, politician, villain, hero, princess, prince, king, queen, chess, poker, blackjack, casino, roulette, award, police officer, fireman, paramedic, medic, doctor, nurse, disease, band-aid, lotion, condom, tampon, blood, urine, tears, eyelashes, skin, lips, teeth, tongue, cowboy, dracula, Indian, robot, zombie, werewolf, vampire, Frankenstein, skeleton, pumpkin, jack-o-lantern, halloween, easter, basket, bunny, rabbit, magic, plate, bowl, superman, batman, aquaman, Wonder Woman, Spiderman, iron man, dragon, monster, snake, eel, frog, lizard, spider, mosquito, bumble bee, wasp, beetle, slug, caterpillar, butterfly, ant, mud, cramp, muscle, ink, pencil, tin man, scarecrow, oz, Darth Vader, chipmunk, Mickey Mouse, Donald Duck, Pluto, bugs bunny, snoopy, Garfield, smurf, surfboard, skateboard, snowboard, popeye, little mermaid, Aladdin, margarita, rainbow, Bambi, Snow White, cinderella, sleeping beauty, dumbo, trump, Obama, bill Clinton, Hillary Clinton, George Washington, Lincoln, JFK, Elvis, Michael Jackson, M&Ms, peanut butter, jelly, Michael Jordan, Marilyn Monroe, missile, rocket, shark, whale, octopus, fish, starfish, seahorse, giraffe, elephant, alligator, worm, unicorn, honey, pork, beef, pasta, burrito, taco, Africa, India, hulk, bible, Jesus, god, cross, jeep, cabin, scooter, Disneyland, legos, volcano, golf, club, Miami, Dallas, mummy, strawberry, cherry, shield, lifeguard, money, jewelry, pizza, mcdonalds, Taco Bell, pitbull, transformer, steam, web, marshmallow, key, tire, theater, Yahtzee, dice, merry go round, opera, comic book, lock, cage, paper, van, actor, director, island, scarf, square, circle, triangle, rectangle, madonna, Lady Gaga, teddy bear, friends, Pixar, alien, spaceship, blimp, zoo, rope, gym, library, lottery, subway, Beethoven, CD, dream, nightmare, balloon, parachute, needle, army, navy, freckle, pretzel, castle, torch, wheel, juice, steroid, joker, fairy, valentine, brain, heart, stomach, throat, hobbit, Milky Way, skull, Indiana jones, ark, bridge, haunted house, pulp, laboratory, office, cavity, dentist, parade, wolverine, Godzilla, King Kong, Sherlock Holmes, tom cruise, will smith, twilight, Elmo, Forrest Gump, terminator, toy story, rocky, Seinfeld, Bart Simpson, Ferrari, Volkswagen, speaker, credit card, fertilizer, bomb, scissors, ruler, jump rope, vacation, barbie, GI Joe, chocolate, weed, astronaut, Tokyo, San Diego, Seattle, St Patricks Day, Star Wars, Kanye West, Pinocchio, Peter Pan, Robin Hood, Tarzan, Winnie the Pooh, Mary Poppins, Harry Potter, James Bond, Yoda, pyramid, Yosemite, Scooby Doo, Smokey the Bear, Champagne, Manhattan, Martini, Bloody Mary, mimosa, sausage, toothpick, paperclip, surgery, yacht, bench, ornament, leather, telephone pole, screen, dart, donut, corn flakes, cheerios, criminal, Saturday Night Live, scuba diver, drugs, cocaine, olympics, super bowl, the oscars, big bird, Cookie Monster, a witch, tarantula, donkey, corvette, BMW, Netflix, Amazon, alphabet, google, facebook, instagram, snapchat, Coca Cola, Starbucks, Nike, Oreos, Ikea, Target, Jeans, slippers, stockings, Red Bull, MTV, HBO, Skittles, twitter, Pokemon, Justin Timberlake, beyonce, drake, dora the explorer, jetski, fingernail, thermometer, quarterback, oil, gasoline, scab, poop, statue of liberty, Rice Krispies, bikini, cake, frosting, peanut, deodorant, grave, coffin, fireworks, cartoon, clay, play dough, crayon, wax, sex, party, concert, festival, stalker, Humpty Dumpty, Game of Thrones, Stranger Things, poison, kindergarten, Pepsi, cork, bottle, graffiti, monopoly, scrabble, suit, birthday, funeral, wedding, graduation, cheez-its, cannibal, hunter, nickelodeon, jail, handcuffs, trophy, aquarium, chalk, map, jukebox, bowling pin, backpack, Kleenex, Picasso, zeus, weekend, holiday, calendar, compass, telescope, pirate, will ferrel, jimmy Fallon, jimmy Kimmel, Walmart, smuggler, Shakespeare, spy, britney spears, cupid, reindeer, Bigfoot, swamp, picnic, cap'n crunch, fruit loops, muppet, taxi, uber, airbnb, journal, crumbs, Moses, church, devil, demon, pocahontas, beauty and the beast, universal studios, recliner, licorice, kardashian, brad Pitt, tom hanks, Taylor Swift, Justin Bieber, Robert downey JR, Miley cryus, Eminem, tiger woods, Denzel Washington, Leonardo DiCaprio, Jennifer Lawrence, Jim Carrey, acid, grease, wings, quiz, mask, brick, sneeze, snail, milkshake, Kleenex, black panther, 49ers, The Lakers, microscope, lava, wheat, E.T., jack in the box, zit, lice, dandruff, cupcake, emoji, cushion, splinter, matrix, sand, sauna, asia, hoop, puddle, sheriff, ellen, cap'n crunch, gremlin, american idol, TikTok, Selfie, Tiger King, Corona Virus, Machine Gun, BuzzFeed, Hulu, Spanx, Coach, survivor, Coconut, plastic surgery, Hillary Clinton, Fishing, Salmon, Ursula, Jafar, Ape, Fart, Seaweed, Sushi, Clint Eastwood, Puppy, Vomit, Bicep, Bud Light, Grandpa, TMZ, Trader Joe's, Spaghetti, Italy, Moby Dick, Captain America, Reef, Joint, Chemistry, Treasure, Soap, Martian, polaroid, hangover, stock market, pop tarts, Mac & cheese, breakfast club, pee wee Herman, uncle buck, home alone, Eddie Murphy, Moby dick, jaws, gummy bears, ferris Bueller, Wyatt Earp, snakes on a plane, Hugh Jackman, John wick, Rambo, silence of the lambs, Shrek, Humpty Dumpty, little miss muffet, Edward scissorhands, pocahontas, ace Ventura, The Godfather, pennywise, quarter, nickel, penny, dollar, Stevie wonder, deaf, blind, Noah's ark, fish tank, shark tank, Charlie Brown, boogie man, explosion, Covid, vaccine, quarantine, garden gnome, bait, picasso, Olive Garden, red lobster, squid, goldilocks, Hansel & Gretel, frosty the snowman, chris rock, Ted Lasso, Elon Musk, NASA, silly putty, slinky, legos, wordle, coupon, checkbook, bitcoin, crypto, android, film, chapel, Nic Cage, home depot, antenna, tee pee, saddle, saloon, holster, forklift, Muhammad Ali, Al Capone, Frank SInatra, David Bowie, Steve Jobs, Steven Spielberg, Meryl Streep, Princess Diana, Lebron James, Quentin Tarantino, Jurassic Park, Mac Miller, Ted Lasso, Succession, The Last of Us, Mario Brothers, The Grove, Temple, religion, prostitute, The Bear, Jay-Z, Harry Styles, the Eiffel Tower, Great Wall of China, Thai Food, Gucci, Adidas, Calvin Klein, Levis, Prada, Timothee Chalamet, Adam Sandler, Scarlett Johansson, Emma Stone, Margot Robbie, Zendaya, Euphoria, parasite, Avatar, Jamie Lee Curtis, Magic Mike, air conditioner, tom holland, Jada Pinkett Smith, Serena Williams, Mariah Carey, Whitney Houston, Chris Rock, Dave Chappelle, Elton John, Bruno Mars, The Weeknd, Ariana Grande, Pete Davidson, Fleetwood Mac, U2, Coldplay, Malibu, ramen, spice, Tim waltz, kamala Harris, gandalf, oppenheimer, anime, Santa Monica, met gala
 `);
 
+// Seasonal associations curated from the existing database; never add outside words.
+const CHRISTMAS_WORDS = new Set(parseWords(`
+White, red, green, silver, gold, chimney, fireplace, candle, fire, snow, snowman,
+hail, ice cream, mountain, gloves, scarf, sweater, coat, jacket, hat, boot, sock,
+stockings, slippers, blanket, mittens, snowboard, Santa, elf, Christmas, sleigh,
+reindeer, frosty the snowman, ornament, tree, toys, cookies, dessert, dinner,
+turkey, ham, pork, potato, carrot, peas, sugar, flour, cinnamon, chocolate,
+candy, licorice, marshmallow, gummy bears, cake, frosting, donut, peanut,
+peanut butter, pie, apple, orange, coffee, milk, butter, eggs, wine, Champagne,
+honey, gingerbread, popcorn, pretzel, sausage, bread, plate, bowl, fork, spoon,
+family, mom, dad, baby, child, grandpa, party, holiday, vacation, calendar,
+church, chapel, Jesus, god, cross, bible, religion, Temple, angel, star,
+stars, magic, home alone, Charlie Brown, The Polar Express, Mariah Carey,
+Elvis, Frank SInatra, Bing Crosby, Harry Potter, Edward scissorhands,
+legos, barbie, GI Joe, teddy bear, slinky, silly putty, play dough, crayon,
+monopoly, scrabble, Yahtzee, dice, puzzle, train, bells, music, choir,
+wrapping paper, paper, ribbon, tape, scissors, bow, basket, gift, present,
+mail, postcard, shopping, Target, Walmart, Macy's, Macy, The Grove, New York,
+New Year's Eve, midnight, clock, winter, December, New Year
+`).map(word => word.toLocaleLowerCase()));
+
+function availableGameWords() {
+  return state.christmasWordsOnly
+    ? state.words.filter(word => CHRISTMAS_WORDS.has(word.toLocaleLowerCase()))
+    : state.words;
+}
+
 const TEAM_LABELS = {
   red: "Red",
   blue: "Blue"
@@ -15,6 +42,7 @@ const BOX_OFFICE_HOME_URL = "../index.html";
 
 const state = {
   words: [...SAMPLE_WORDS],
+  christmasWordsOnly: false,
   boardSize: 5,
   assassinCount: 1,
   cards: [],
@@ -26,12 +54,17 @@ const state = {
   bonusEnabled: false,
   settingsLocked: false,
   currentClueText: "",
+  turnStarted: false,
+  wrongGuessThisTurn: false,
   lastRevealedCardId: null,
+  revealHistory: [],
   assassinBlinking: false,
   assassinRevealVisible: false,
   selectedAssassinCardId: null,
   clueLimit: 0,
   guessesThisTurn: 0,
+  correctGuessesThisTurn: 0,
+  missedClues: { red: 0, blue: 0 },
   gameOver: false,
   gameOverReason: null,
   winnerTeam: null,
@@ -59,12 +92,19 @@ let saveTimer = null;
 let isApplyingRemoteState = false;
 let roomChannel = null;
 let lastKnownRemoteUpdatedAt = "";
+let assassinAnimationVersion = 0;
+let gameFullscreen = false;
+let pendingBlackWordId = "";
+let countWarningCardId = "";
 
 const els = {
   board: document.querySelector("#board"),
   appTitle: document.querySelector("#appTitle"),
   gameStatus: document.querySelector("#gameStatus"),
   gameLayout: document.querySelector(".game-layout"),
+  scoreStrip: document.querySelector(".score-strip"),
+  panel: document.querySelector(".panel"),
+  boardWrap: document.querySelector(".board-wrap"),
   setupCard: document.querySelector(".setup-card"),
   clueCard: document.querySelector(".clue-card"),
   wordsCard: document.querySelector(".words-card"),
@@ -75,8 +115,13 @@ const els = {
   redGuessBadge: document.querySelector("#redGuessBadge"),
   blueGuessBadge: document.querySelector("#blueGuessBadge"),
   submittedClue: document.querySelector("#submittedClue"),
+  endTurnBtn: document.querySelector("#endTurnBtn"),
   assassinReveal: document.querySelector("#assassinReveal"),
   assassinRevealWord: document.querySelector("#assassinRevealWord"),
+  redClue: document.querySelector("#redClue"),
+  blueClue: document.querySelector("#blueClue"),
+  redMissedClues: document.querySelector("#redMissedClues"),
+  blueMissedClues: document.querySelector("#blueMissedClues"),
   redOverallWins: document.querySelector("#redOverallWins"),
   blueOverallWins: document.querySelector("#blueOverallWins"),
   gameOverBanner: document.querySelector("#gameOverBanner"),
@@ -98,22 +143,22 @@ const els = {
   confirmNewGameBtn: document.querySelector("#confirmNewGameBtn"),
   cancelNewGameBtn: document.querySelector("#cancelNewGameBtn"),
   boardModeBtn: document.querySelector("#boardModeBtn"),
+  fullscreenBtn: document.querySelector("#fullscreenBtn"),
+  exitFullscreenBtn: document.querySelector("#exitFullscreenBtn"),
   swapWordsBtn: document.querySelector("#swapWordsBtn"),
   clueTextForm: document.querySelector("#clueTextForm"),
   clueTextInput: document.querySelector("#clueTextInput"),
   clueTextSubmit: document.querySelector("#clueTextForm button[type='submit']"),
   guessButtons: document.querySelector("#guessButtons"),
   newWordsBtn: document.querySelector("#newWordsBtn"),
-  bonusChoice: document.querySelector("#bonusChoice"),
-  bonusText: document.querySelector("#bonusText"),
-  noBonusBtn: document.querySelector("#noBonusBtn"),
-  yesBonusBtn: document.querySelector("#yesBonusBtn"),
+  christmasWordsBtn: document.querySelector("#christmasWordsBtn"),
   gameRoomLabel: document.querySelector("#gameRoomLabel"),
   gameRoomInput: document.querySelector("#gameRoomInput"),
   joinRoomForm: document.querySelector("#joinRoomForm"),
   copyRoomLinkBtn: document.querySelector("#copyRoomLinkBtn"),
   newRoomBtn: document.querySelector("#newRoomBtn"),
   boxOfficeReturnLink: document.querySelector("#boxOfficeReturnLink"),
+  boxOfficeFooter: document.querySelector(".codenames-footer"),
   boxOfficeReturnWarning: document.querySelector("#boxOfficeReturnWarning"),
   confirmReturnHomeBtn: document.querySelector("#confirmReturnHomeBtn"),
   cancelReturnHomeBtn: document.querySelector("#cancelReturnHomeBtn")
@@ -163,6 +208,8 @@ function getInitialGameRoomId() {
 
 function resetStateToDefaults() {
   const christmasEnabled = isChristmasMode();
+  pendingBlackWordId = "";
+  countWarningCardId = "";
   Object.keys(state).forEach((key) => delete state[key]);
   Object.assign(state, JSON.parse(JSON.stringify(DEFAULT_STATE)));
   els.clueTextInput.value = "";
@@ -194,6 +241,18 @@ function applyGameState(savedState) {
   if (!Array.isArray(state.words) || !state.words.length) state.words = [...SAMPLE_WORDS];
   if (!state.sessionWins) state.sessionWins = { red: 0, blue: 0 };
   if (!state.clueTurns) state.clueTurns = { red: 0, blue: 0 };
+  state.missedClues = { red: 0, blue: 0, ...savedState.missedClues };
+  if (savedState.correctGuessesThisTurn === undefined) {
+    const recentSelections = (state.revealHistory || []).slice(-state.guessesThisTurn);
+    state.correctGuessesThisTurn = state.guessesThisTurn > 0 ? recentSelections.filter(({ cardId }) =>
+      state.cards.some(card => card.id === cardId && card.revealed && card.role === state.currentTeam && card.revealedBy === state.currentTeam)
+    ).length : 0;
+  }
+  if (state.pendingGuessCount !== null) {
+    state.selectedGuessCount = state.pendingGuessCount;
+    state.pendingGuessCount = null;
+  }
+  state.turnStarted = Boolean(state.turnStarted || state.clueLimit > 0 || state.guessesThisTurn > 0);
   els.clueTextInput.value = state.currentClueText || "";
   els.clueTextInput.classList.toggle("is-submitted", Boolean(state.currentClueText));
 }
@@ -448,9 +507,12 @@ function localizeText(text) {
 }
 
 function newGame() {
+  pendingBlackWordId = "";
+  countWarningCardId = "";
   const totalCards = state.boardSize * state.boardSize;
-  if (state.words.length < totalCards) {
-    setStatus(`Need at least ${totalCards} unique words for a ${state.boardSize}x${state.boardSize} grid. This database has ${state.words.length}.`);
+  const wordPool = availableGameWords();
+  if (wordPool.length < totalCards) {
+    setStatus(`Need at least ${totalCards} unique words for a ${state.boardSize}x${state.boardSize} grid. This word pool has ${wordPool.length}.`);
     return;
   }
 
@@ -461,15 +523,19 @@ function newGame() {
   state.selectedGuessCount = null;
   state.bonusEnabled = false;
   state.currentClueText = "";
+  state.turnStarted = false;
+  state.wrongGuessThisTurn = false;
   els.clueTextInput.value = "";
   els.clueTextInput.classList.remove("is-submitted");
   state.lastRevealedCardId = null;
+  state.revealHistory = [];
   state.assassinBlinking = false;
   state.assassinRevealVisible = false;
   state.selectedAssassinCardId = null;
   state.settingsLocked = false;
   state.clueLimit = 0;
   state.guessesThisTurn = 0;
+  state.correctGuessesThisTurn = 0;
   state.gameOver = false;
   state.gameOverReason = null;
   state.winnerTeam = null;
@@ -477,13 +543,14 @@ function newGame() {
   state.gameWinRecorded = false;
   state.sessionWarningVisible = false;
   state.newGameWarningVisible = false;
+  state.missedClues = { red: 0, blue: 0 };
   state.clueTurns.red = 0;
   state.clueTurns.blue = 0;
   state.spymasterMode = false;
   state.swapMode = false;
   state.wordsSwapped = false;
 
-  const selectedWords = shuffle(state.words).slice(0, totalCards);
+  const selectedWords = shuffle(wordPool).slice(0, totalCards);
   const roles = buildRoles(state.startingTeam, state.boardSize, state.assassinCount);
   state.cards = selectedWords.map((word, index) => ({
     id: crypto.randomUUID(),
@@ -522,87 +589,91 @@ function remaining(team) {
 
 function submitClueText(event) {
   event.preventDefault();
-  if (state.gameOver || !state.cards.length || state.pendingGuessCount !== null || state.clueLimit > 0) return;
+  if (state.gameOver || !state.cards.length || state.pendingGuessCount !== null || (state.turnStarted && state.clueLimit > 0)) return;
 
+  state.revealHistory = [];
   const clue = els.clueTextInput.value.trim();
-  if (clue) {
-    state.currentClueText = clue;
-    els.clueTextInput.value = clue;
-    els.clueTextInput.classList.add("is-submitted");
-  }
+  state.currentClueText = clue;
+  els.clueTextInput.value = clue;
+  els.clueTextInput.classList.toggle("is-submitted", Boolean(clue));
 
   if (state.selectedGuessCount !== null) {
-    askForBonus(state.selectedGuessCount);
+    setGuessCount(state.selectedGuessCount);
     return;
   }
 
-  if (!clue) {
-    setStatus("Select a clue count before submitting.");
-  }
+  startUnnumberedTurn();
+  setStatus(`${teamLabel(state.currentTeam)} may guess. Use End turn when finished.`);
   render();
+}
+
+function startUnnumberedTurn() {
+  if (state.turnStarted) return;
+  state.turnStarted = true;
+  state.wrongGuessThisTurn = false;
+  state.settingsLocked = true;
+  state.swapMode = false;
+  state.guessesThisTurn = 0;
+  state.correctGuessesThisTurn = 0;
+  state.clueTurns[state.currentTeam] += 1;
 }
 
 function selectGuessCount(count) {
-  if (state.gameOver || !state.cards.length || state.pendingGuessCount !== null || state.clueLimit > 0) return;
+  if (state.gameOver || !state.cards.length || state.pendingGuessCount !== null || (state.turnStarted && state.clueLimit > 0)) return;
 
   if (!Number.isInteger(count) || count < 1 || count > 9) {
     setStatus("Select a number from 1 to 9.");
     return;
   }
 
-  state.selectedGuessCount = count;
-  setStatus("Submit clue for " + count + " guess" + (count === 1 ? "" : "es") + ".");
+  state.revealHistory = [];
+  state.selectedGuessCount = state.selectedGuessCount === count ? null : count;
+  setStatus(state.selectedGuessCount === null
+    ? "Number skipped. Submit a clue or switch to guessing mode."
+    : "Submit clue for " + count + " guess" + (count === 1 ? "" : "es") + ".");
   render();
 }
 
-function askForBonus(count) {
-  if (state.gameOver || !state.cards.length || state.pendingGuessCount !== null) return;
+function setGuessCount(count) {
+  if (!Number.isInteger(count) || count < 1 || count > 9) return;
 
-  if (!Number.isInteger(count) || count < 1 || count > 9) {
-    setStatus("Select a number from 1 to 9.");
-    return;
-  }
-
-  state.pendingGuessCount = count;
+  const wasStarted = state.turnStarted;
+  countWarningCardId = "";
+  const totalGuesses = count;
   state.settingsLocked = true;
   state.swapMode = false;
-
-  if (state.clueTurns[state.currentTeam] === 0) {
-    setGuessCount(false);
-    return;
-  }
-
-  els.bonusText.textContent = `${teamLabel(state.currentTeam)} adding an extra guess?`;
-  render();
-  els.yesBonusBtn.focus();
-}
-
-function setGuessCount(wantsBonus) {
-  if (state.pendingGuessCount === null) return;
-
-  const count = state.pendingGuessCount;
-  const totalGuesses = wantsBonus ? count + 1 : count;
   state.clueLimit = totalGuesses;
+  state.turnStarted = true;
+  state.wrongGuessThisTurn = false;
   state.selectedGuessCount = totalGuesses <= 9 ? totalGuesses : null;
-  state.bonusEnabled = wantsBonus;
-  state.guessesThisTurn = 0;
+  state.bonusEnabled = false;
+  if (!wasStarted) {
+    state.guessesThisTurn = 0;
+    state.correctGuessesThisTurn = 0;
+  }
   state.pendingGuessCount = null;
-  state.clueTurns[state.currentTeam] += 1;
-  setStatus(`${TEAM_LABELS[state.currentTeam]} should guess ${totalGuesses}${wantsBonus ? ` total (${count} plus one bonus)` : ""}.`);
+  if (!wasStarted) state.clueTurns[state.currentTeam] += 1;
+  setStatus(`${TEAM_LABELS[state.currentTeam]} should guess ${totalGuesses}.`);
   render();
 }
 
 function switchTurn(message) {
   if (state.gameOver || !state.currentTeam) return;
+  if (state.turnStarted && state.clueLimit > 0) {
+    state.missedClues[state.currentTeam] += Math.max(0, state.clueLimit - state.correctGuessesThisTurn);
+  }
   state.currentTeam = state.currentTeam === "red" ? "blue" : "red";
   state.pendingGuessCount = null;
   state.selectedGuessCount = null;
   state.bonusEnabled = false;
   state.currentClueText = "";
+  state.turnStarted = false;
+  state.wrongGuessThisTurn = false;
   els.clueTextInput.value = "";
   els.clueTextInput.classList.remove("is-submitted");
   state.clueLimit = 0;
   state.guessesThisTurn = 0;
+  state.correctGuessesThisTurn = 0;
   setStatus(message || `${TEAM_LABELS[state.currentTeam]} team's turn.`);
   render();
 }
@@ -622,7 +693,7 @@ function swapCardWord(cardId) {
   if (!card) return;
 
   const currentWords = new Set(state.cards.map((candidate) => candidate.word.toLocaleLowerCase()));
-  const replacements = state.words.filter((word) => !currentWords.has(word.toLocaleLowerCase()));
+  const replacements = availableGameWords().filter((word) => !currentWords.has(word.toLocaleLowerCase()));
   if (!replacements.length) {
     setStatus("No unused words left in the database.");
     state.swapMode = false;
@@ -636,23 +707,134 @@ function swapCardWord(cardId) {
   render();
 }
 
+const selectionUndoKeys = [
+  "currentTeam", "pendingGuessCount", "selectedGuessCount", "bonusEnabled",
+  "settingsLocked", "currentClueText", "turnStarted", "wrongGuessThisTurn", "lastRevealedCardId",
+  "assassinBlinking", "assassinRevealVisible", "selectedAssassinCardId",
+  "clueLimit", "guessesThisTurn", "correctGuessesThisTurn", "missedClues", "gameOver", "gameOverReason", "winnerTeam",
+  "assassinLoserTeam", "gameWinRecorded", "sessionWins", "clueTurns", "statusText"
+];
+
+function unselectCard(card) {
+  const history = state.revealHistory || [];
+  const previous = history[history.length - 1];
+  const selectingTeam = card.revealedBy;
+  const wasLatest = state.lastRevealedCardId === card.id;
+  if (state.selectedAssassinCardId === card.id) assassinAnimationVersion += 1;
+  card.revealed = false;
+  card.revealedBy = null;
+
+  if (previous?.cardId === card.id && wasLatest) {
+    Object.assign(state, JSON.parse(JSON.stringify(previous.before)));
+    state.revealHistory = history.slice(0, -1);
+  } else {
+    // An older selection can still be corrected without undoing later words.
+    // Discard snapshots that no longer describe the corrected board.
+    const original = history.find((entry) => entry.cardId === card.id)?.before;
+    const sameTurn = original
+      && original.currentTeam === state.currentTeam
+      && Number(original.clueTurns?.[state.currentTeam] || 0) + (original.turnStarted ? 0 : 1) === state.clueTurns[state.currentTeam];
+    if ((sameTurn || (wasLatest && selectingTeam === state.currentTeam)) && state.guessesThisTurn > 0) {
+      state.guessesThisTurn -= 1;
+      if (card.role === selectingTeam) state.correctGuessesThisTurn = Math.max(0, state.correctGuessesThisTurn - 1);
+    }
+    const undoingWin = state.gameOver && (
+      (state.gameOverReason === "assassin" && state.selectedAssassinCardId === card.id)
+      || (state.gameOverReason === "all-words" && remaining(state.winnerTeam) > 0)
+    );
+    if (undoingWin) {
+      if (state.gameWinRecorded && state.winnerTeam) {
+        state.sessionWins[state.winnerTeam] = Math.max(0, state.sessionWins[state.winnerTeam] - 1);
+      }
+      state.gameOver = false;
+      state.gameOverReason = null;
+      state.winnerTeam = null;
+      state.assassinLoserTeam = null;
+      state.gameWinRecorded = false;
+      state.selectedAssassinCardId = null;
+      state.assassinRevealVisible = false;
+      state.assassinBlinking = false;
+    }
+    if (sameTurn) {
+      state.wrongGuessThisTurn = history.some(entry => {
+        const selected = state.cards.find(candidate => candidate.id === entry.cardId);
+        const turnNumber = Number(entry.before.clueTurns?.[state.currentTeam] || 0) + (entry.before.turnStarted ? 0 : 1);
+        return entry.before.currentTeam === state.currentTeam && turnNumber === state.clueTurns[state.currentTeam]
+          && selected?.revealed && selected.role !== state.currentTeam && selected.role !== "assassin";
+      });
+    }
+    // Support selections made by older versions, before undo snapshots existed.
+    if (wasLatest && selectingTeam && (undoingWin || card.role !== selectingTeam)) {
+      state.currentTeam = selectingTeam;
+      state.pendingGuessCount = null;
+      state.selectedGuessCount = null;
+      state.bonusEnabled = false;
+      state.clueLimit = 0;
+      state.guessesThisTurn = 0;
+      state.correctGuessesThisTurn = 0;
+      state.currentClueText = "";
+      state.turnStarted = true;
+  state.wrongGuessThisTurn = false;
+    }
+    state.revealHistory = [];
+    if (wasLatest) state.lastRevealedCardId = null;
+  }
+  els.clueTextInput.value = state.currentClueText || "";
+  setStatus(`Unselected "${card.word}". ${teamLabel(state.currentTeam)} is up.`);
+  render();
+}
+
+function cancelBlackWordConfirmation() {
+  const cardId = pendingBlackWordId;
+  pendingBlackWordId = "";
+  renderBoard();
+  const cardButton = Array.from(els.board.querySelectorAll("[data-card-id]"))
+    .find((element) => element.dataset.cardId === cardId);
+  cardButton?.focus({ preventScroll: true });
+}
+
 function revealCard(cardId) {
+  const card = state.cards.find((candidate) => candidate.id === cardId);
+  if (!card) return;
+  if (pendingBlackWordId && pendingBlackWordId !== cardId) pendingBlackWordId = "";
+  if (card.revealed) {
+    unselectCard(card);
+    return;
+  }
   if (state.swapMode) {
     swapCardWord(cardId);
     return;
   }
 
-  if (state.gameOver || state.clueLimit === 0 || state.pendingGuessCount !== null) return;
+  if (state.gameOver || state.pendingGuessCount !== null) return;
+  if (state.spymasterMode && state.clueLimit <= 0) {
+    countWarningCardId = cardId;
+    renderBoard();
+    return;
+  }
+  countWarningCardId = "";
+  if (state.spymasterMode && card.role === "assassin") {
+    if (pendingBlackWordId !== cardId) {
+      pendingBlackWordId = cardId;
+      renderBoard();
+      els.board.querySelector(".black-word-cancel")?.focus({ preventScroll: true });
+      return;
+    }
+  }
+  pendingBlackWordId = "";
 
-  const card = state.cards.find((candidate) => candidate.id === cardId);
-  if (!card || card.revealed) return;
-
+  const before = JSON.parse(JSON.stringify(Object.fromEntries(selectionUndoKeys.map((key) => [key, state[key]]))));
+  state.revealHistory = [...(state.revealHistory || []), { cardId, before }];
+  if (!state.turnStarted) startUnnumberedTurn();
   card.revealed = true;
   card.revealedBy = state.currentTeam;
   state.lastRevealedCardId = card.id;
   state.guessesThisTurn += 1;
+  if (card.role === state.currentTeam) state.correctGuessesThisTurn += 1;
+  else state.wrongGuessThisTurn = true;
 
   if (card.role === "assassin") {
+    const animationVersion = ++assassinAnimationVersion;
     const winner = state.currentTeam === "red" ? "blue" : "red";
     state.assassinLoserTeam = state.currentTeam;
     state.winnerTeam = winner;
@@ -664,14 +846,14 @@ function revealCard(cardId) {
     recordSessionWin(winner);
     setStatus(`${TEAM_LABELS[state.assassinLoserTeam]} selected the black word and ruined the fun for everyone! ${TEAM_LABELS[winner]} wins.`);
     window.setTimeout(() => {
-      if (state.selectedAssassinCardId === card.id) {
+      if (state.selectedAssassinCardId === card.id && assassinAnimationVersion === animationVersion) {
         state.assassinRevealVisible = false;
         state.assassinBlinking = true;
         render();
       }
     }, 1600);
     window.setTimeout(() => {
-      if (state.selectedAssassinCardId === card.id) {
+      if (state.selectedAssassinCardId === card.id && assassinAnimationVersion === animationVersion) {
         state.assassinRevealVisible = false;
         state.assassinBlinking = false;
         render();
@@ -685,13 +867,9 @@ function revealCard(cardId) {
     recordSessionWin(winner);
     setStatus(`${TEAM_LABELS[winner]} team wins.`);
   } else if (card.role !== state.currentTeam) {
-    const nextTeam = state.currentTeam === "red" ? "blue" : "red";
-    switchTurn(`${TEAM_LABELS[state.currentTeam]} hit ${roleName(card.role)}. ${TEAM_LABELS[nextTeam]} is up.`);
-    return;
+    setStatus(`${teamLabel(state.currentTeam)} hit ${roleName(card.role)}. Use End turn to switch teams.`);
   } else if (state.clueLimit > 0 && state.guessesThisTurn >= state.clueLimit) {
-    const nextTeam = state.currentTeam === "red" ? "blue" : "red";
-    switchTurn(`${TEAM_LABELS[state.currentTeam]} used all available guesses. ${TEAM_LABELS[nextTeam]} is up.`);
-    return;
+    setStatus(`${TEAM_LABELS[state.currentTeam]} used all available guesses. Use End turn to switch teams.`);
   } else {
     const guessesLeft = state.clueLimit > 0 ? state.clueLimit - state.guessesThisTurn : "set a clue to limit";
     setStatus(`Correct. ${TEAM_LABELS[state.currentTeam]} may keep guessing.`);
@@ -734,6 +912,22 @@ function renderGridSize() {
 }
 
 function renderMode() {
+  const scoreParent = state.spymasterMode ? els.boardWrap : els.panel;
+  if (els.scoreStrip.parentElement !== scoreParent) {
+    if (state.spymasterMode) scoreParent.append(els.scoreStrip);
+    else scoreParent.prepend(els.scoreStrip);
+  }
+  if (!state.spymasterMode) { pendingBlackWordId = ""; countWarningCardId = ""; }
+  if (!state.cards.length) gameFullscreen = false;
+  document.body.classList.toggle("game-fullscreen", gameFullscreen);
+  document.body.classList.toggle("guessing-fullscreen", gameFullscreen && !state.spymasterMode);
+  document.body.classList.toggle("spymaster-fullscreen", gameFullscreen && state.spymasterMode);
+  document.body.classList.toggle("guessing-mode", !state.spymasterMode);
+  document.body.classList.toggle("spymaster-mode", state.spymasterMode);
+  document.body.classList.toggle("game-finished", state.gameOver);
+  els.fullscreenBtn.hidden = !state.cards.length;
+  els.fullscreenBtn.setAttribute("aria-pressed", String(gameFullscreen));
+  els.exitFullscreenBtn.hidden = !gameFullscreen;
   const enabled = document.body.classList.contains("christmas-mode");
   els.christmasModeBtn.classList.toggle("is-active", enabled);
   els.christmasModeBtn.setAttribute("aria-pressed", String(enabled));
@@ -744,6 +938,8 @@ function renderMode() {
   els.boardModeBtn.textContent = getBoardModeButtonText();
   document.title = els.appTitle.textContent;
   els.gameStatus.textContent = localizeText(state.statusText);
+  els.gameStatus.hidden = !state.spymasterMode;
+  els.boxOfficeFooter.hidden = !state.spymasterMode;
 }
 
 function getBoardModeButtonText() {
@@ -767,7 +963,10 @@ function renderBoard() {
 
   const fragment = document.createDocumentFragment();
   state.cards.forEach((card) => {
-    const button = document.createElement("button");
+    const confirmingBlackWord = state.spymasterMode && pendingBlackWordId === card.id;
+    const needsCount = state.spymasterMode && countWarningCardId === card.id && state.clueLimit <= 0;
+    const button = document.createElement(confirmingBlackWord ? "div" : "button");
+    button.dataset.cardId = card.id;
     const isWinningWord = state.gameOver && card.role === state.winnerTeam;
     const isSelectedAssassin = state.assassinBlinking && card.id === state.selectedAssassinCardId;
     const isAssassinFinaleCard = state.assassinBlinking && state.gameOverReason === "assassin";
@@ -780,8 +979,11 @@ function renderBoard() {
     button.type = "button";
     button.className = [
       "word-card",
+      needsCount ? "count-reminder" : "",
+      confirmingBlackWord ? "confirm-black-word" : "",
       showRoleColor ? `revealed ${card.role}` : "",
       wasUnchosen ? "unchosen" : "",
+      card.revealed ? "selected-word" : "",
       state.swapMode ? "swap-selectable" : "",
       isAssassinFinaleCard ? "assassin-finale" : "",
       isSelectedAssassin ? "finale-assassin" : "",
@@ -790,8 +992,26 @@ function renderBoard() {
       isWinningWord ? `winner-blink winner-${card.role}` : ""
     ].filter(Boolean).join(" ");
     const wordText = document.createElement("span");
-    wordText.textContent = isAssassinFinaleCard && !isSelectedAssassin ? "" : card.word;
+    wordText.textContent = needsCount ? "Submit a clue count" : confirmingBlackWord ? card.word : isAssassinFinaleCard && !isSelectedAssassin ? "" : card.word;
     button.append(wordText);
+
+    if (confirmingBlackWord) {
+      button.setAttribute("role", "group");
+      const actions = document.createElement("div");
+      actions.className = "black-word-actions";
+      const confirm = document.createElement("button");
+      confirm.type = "button";
+      confirm.className = "black-word-confirm";
+      confirm.textContent = "End game";
+      confirm.addEventListener("click", () => revealCard(card.id));
+      const cancel = document.createElement("button");
+      cancel.type = "button";
+      cancel.className = "black-word-cancel";
+      cancel.textContent = "Cancel";
+      cancel.addEventListener("click", cancelBlackWordConfirmation);
+      actions.append(confirm, cancel);
+      button.append(actions);
+    }
 
     if (helpedOpponent) {
       const thanks = document.createElement("span");
@@ -800,15 +1020,15 @@ function renderBoard() {
       button.append(thanks);
     }
 
-    button.style.setProperty("--word-scale", wordScale(card.word));
+    button.style.setProperty("--word-scale", confirmingBlackWord ? 1 : wordScale(card.word));
     button.disabled = state.swapMode && !state.settingsLocked && !state.gameOver
       ? false
-      : state.gameOver
-        || card.revealed
-        || state.clueLimit === 0
-        || state.pendingGuessCount !== null;
-    button.setAttribute("aria-label", `${card.word}${showRoleColor ? `, ${roleName(card.role)}` : ""}`);
-    button.addEventListener("click", () => revealCard(card.id));
+      : !card.revealed && (state.gameOver || state.pendingGuessCount !== null);
+    if (!confirmingBlackWord) button.setAttribute("aria-pressed", String(Boolean(card.revealed)));
+    button.setAttribute("aria-label", confirmingBlackWord
+      ? `End game confirmation for ${card.word}`
+      : `${card.word}${showRoleColor ? `, ${roleName(card.role)}` : ""}${card.revealed ? ", selected, click to unselect" : ""}`);
+    if (!confirmingBlackWord) button.addEventListener("click", () => revealCard(card.id));
     fragment.append(button);
   });
 
@@ -820,9 +1040,12 @@ function renderPanel() {
   els.redRemaining.textContent = remaining("red");
   els.blueRemaining.textContent = remaining("blue");
   renderScoreCards();
-  const showSubmittedClue = Boolean(state.currentClueText && state.clueLimit > 0);
-  els.submittedClue.hidden = !showSubmittedClue;
-  els.submittedClue.textContent = showSubmittedClue ? `Clue: ${state.currentClueText}` : "";
+  const submittedParts = [];
+  if (state.turnStarted && state.currentClueText) submittedParts.push(`CLUE: ${state.currentClueText.toLocaleUpperCase()}`);
+  els.submittedClue.hidden = true;
+  els.submittedClue.textContent = submittedParts.join(" · ");
+  els.endTurnBtn.hidden = !state.spymasterMode || !state.cards.length || state.gameOver;
+  els.endTurnBtn.disabled = state.pendingGuessCount !== null;
   els.gameLayout.classList.toggle("compact-guessing", compactGuessingMode);
   const firstTeam = compactGuessingMode ? state.currentTeam : state.startingTeam;
   els.redScoreCard.style.order = firstTeam === "blue" ? "2" : "1";
@@ -838,28 +1061,30 @@ function renderPanel() {
   els.swapWordsBtn.textContent = state.swapMode ? "Swapping words" : "Swap words";
   els.sessionWarning.hidden = !state.sessionWarningVisible;
   els.newGameWarning.hidden = !state.newGameWarningVisible;
-  els.setupCard.hidden = state.settingsLocked && !state.spymasterMode;
+  els.setupCard.hidden = !state.spymasterMode;
   els.clueCard.hidden = !state.spymasterMode;
-  const clueNumberSelected = state.pendingGuessCount !== null || state.clueLimit > 0;
+  const clueNumberSelected = state.pendingGuessCount !== null || (state.turnStarted && state.clueLimit > 0);
   els.clueTextInput.disabled = state.gameOver || !state.cards.length || clueNumberSelected;
   els.clueTextSubmit.disabled = els.clueTextInput.disabled;
   els.clueTextInput.classList.toggle("is-submitted", Boolean(state.currentClueText && els.clueTextInput.value.trim() === state.currentClueText));
-  els.wordsCard.hidden = !state.spymasterMode;
+  els.wordsCard.hidden = !state.spymasterMode || state.settingsLocked;
+  els.christmasWordsBtn.hidden = !state.spymasterMode || !isChristmasMode();
+  els.christmasWordsBtn.disabled = state.settingsLocked || state.gameOver;
+  els.christmasWordsBtn.setAttribute("aria-pressed", String(state.christmasWordsOnly));
+  els.christmasWordsBtn.classList.toggle("is-active", state.christmasWordsOnly);
+  els.christmasWordsBtn.textContent = state.christmasWordsOnly ? "Christmas words on" : "Christmas words";
   els.boardSizeSelect.disabled = state.settingsLocked;
   els.assassinCountSelect.disabled = state.settingsLocked;
-  els.guessButtons.hidden = !state.spymasterMode || state.pendingGuessCount !== null;
-  els.bonusChoice.hidden = !state.spymasterMode || state.pendingGuessCount === null;
+  els.guessButtons.hidden = !state.spymasterMode || state.pendingGuessCount !== null || (state.turnStarted && state.clueLimit > 0);
   els.newWordsBtn.disabled = state.gameOver || !state.cards.length || state.settingsLocked;
   els.wordUpload.disabled = state.gameOver || state.settingsLocked;
-  if (state.pendingGuessCount !== null) {
-    els.bonusText.textContent = `${teamLabel(state.currentTeam)} adding an extra guess?`;
-  }
 
   els.guessButtons.querySelectorAll("button").forEach((button) => {
     const count = Number(button.dataset.count);
     const selected = count === state.pendingGuessCount || count === state.selectedGuessCount;
-    button.disabled = state.gameOver || !state.cards.length || !state.spymasterMode || state.pendingGuessCount !== null;
+    button.disabled = state.gameOver || !state.cards.length || !state.spymasterMode || state.pendingGuessCount !== null || (state.turnStarted && state.clueLimit > 0);
     button.classList.toggle("is-selected", selected);
+    button.setAttribute("aria-pressed", String(selected));
   });
 }
 
@@ -873,14 +1098,21 @@ function renderScoreCards() {
   els.blueScoreLabel.textContent = labelForScoreCard("blue", labels.blue);
   els.redOverallWins.textContent = `Overall wins: ${state.sessionWins.red}`;
   els.blueOverallWins.textContent = `Overall wins: ${state.sessionWins.blue}`;
+  els.redMissedClues.textContent = `Missed clues: ${state.missedClues.red}`;
+  els.blueMissedClues.textContent = `Missed clues: ${state.missedClues.blue}`;
   els.redScoreCard.disabled = true;
   els.blueScoreCard.disabled = true;
   els.redScoreCard.classList.toggle("active-turn", state.currentTeam === "red" && !state.gameOver);
   els.blueScoreCard.classList.toggle("active-turn", state.currentTeam === "blue" && !state.gameOver);
 
-  const guessesLeft = state.clueLimit > 0 ? Math.max(state.clueLimit - state.guessesThisTurn, 0) : null;
-  updateGuessBadge(els.redGuessBadge, state.currentTeam === "red" && !state.gameOver, guessesLeft);
-  updateGuessBadge(els.blueGuessBadge, state.currentTeam === "blue" && !state.gameOver, guessesLeft);
+  for (const team of ["red", "blue"]) {
+    const clue = els[`${team}Clue`];
+    clue.hidden = state.currentTeam !== team || !state.turnStarted || !state.currentClueText;
+    clue.textContent = state.currentClueText ? state.currentClueText.toLocaleUpperCase() : "";
+  }
+  const guessesLeft = state.wrongGuessThisTurn ? 0 : state.clueLimit > 0 ? Math.max(state.clueLimit - state.guessesThisTurn, 0) : null;
+  updateGuessBadge(els.redGuessBadge, state.currentTeam === "red", guessesLeft);
+  updateGuessBadge(els.blueGuessBadge, state.currentTeam === "blue", guessesLeft);
 }
 
 function labelForScoreCard(team, label) {
@@ -891,11 +1123,9 @@ function labelForScoreCard(team, label) {
 }
 
 function updateGuessBadge(badge, isActive, guessesLeft) {
-  badge.hidden = !isActive;
+  badge.hidden = !isActive || guessesLeft === null;
   if (badge.hidden) return;
-  badge.textContent = guessesLeft === null
-    ? (isChristmasMode() ? "Santa's thinking" : "Spymaster's thinking")
-    : `${guessesLeft} guess${guessesLeft === 1 ? "" : "es"} left`;
+  badge.textContent = `${guessesLeft} guess${guessesLeft === 1 ? "" : "es"} remaining`;
 }
 
 function recordSessionWin(winner) {
@@ -957,6 +1187,7 @@ function newSession() {
 }
 
 function confirmNewSession() {
+  state.revealHistory = [];
   state.sessionWins = { red: 0, blue: 0 };
   state.sessionWarningVisible = false;
   setStatus("New session started.");
@@ -1042,8 +1273,29 @@ els.cancelNewGameBtn.addEventListener("click", cancelNewGame);
 els.confirmNewSessionBtn.addEventListener("click", confirmNewSession);
 els.cancelNewSessionBtn.addEventListener("click", cancelNewSession);
 els.newWordsBtn.addEventListener("click", newWords);
+els.christmasWordsBtn.addEventListener("click", () => {
+  if (!state.spymasterMode || !isChristmasMode() || state.settingsLocked || state.gameOver) return;
+  const previous = state.christmasWordsOnly;
+  state.christmasWordsOnly = !previous;
+  const count = availableGameWords().length;
+  if (count < state.boardSize * state.boardSize) {
+    state.christmasWordsOnly = previous;
+    setStatus(`Only ${count} seasonal words are available in this database. Choose a smaller grid.`);
+    render();
+    return;
+  }
+  newWords();
+  setStatus(state.christmasWordsOnly ? `Using ${count} Christmas, holiday and winter words.` : "Using the full word database.");
+  render();
+});
 els.swapWordsBtn.addEventListener("click", toggleSwapMode);
 els.clueTextForm.addEventListener("submit", submitClueText);
+els.endTurnBtn.addEventListener("click", () => {
+  if (state.gameOver || !state.cards.length || state.pendingGuessCount !== null) return;
+  const nextTeam = state.currentTeam === "red" ? "blue" : "red";
+  state.revealHistory = [];
+  switchTurn(`${teamLabel(state.currentTeam)} ended their turn. ${teamLabel(nextTeam)} is up.`);
+});
 els.clueTextInput.addEventListener("input", () => {
   els.clueTextInput.classList.toggle("is-submitted", Boolean(state.currentClueText && els.clueTextInput.value.trim() === state.currentClueText));
 });
@@ -1052,8 +1304,27 @@ els.guessButtons.addEventListener("click", (event) => {
   if (!button) return;
   selectGuessCount(Number(button.dataset.count));
 });
-els.noBonusBtn.addEventListener("click", () => setGuessCount(false));
-els.yesBonusBtn.addEventListener("click", () => setGuessCount(true));
+function setGameFullscreen(enabled) {
+  gameFullscreen = Boolean(enabled && state.cards.length);
+  renderMode();
+  if (gameFullscreen) {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    els.exitFullscreenBtn.focus({ preventScroll: true });
+  } else {
+    els.fullscreenBtn.focus({ preventScroll: true });
+  }
+}
+
+els.fullscreenBtn.addEventListener("click", () => setGameFullscreen(!gameFullscreen));
+els.exitFullscreenBtn.addEventListener("click", () => setGameFullscreen(false));
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && pendingBlackWordId) {
+    cancelBlackWordConfirmation();
+    return;
+  }
+  if (event.key === "Escape" && gameFullscreen) setGameFullscreen(false);
+});
+
 els.boardModeBtn.addEventListener("click", () => {
   state.spymasterMode = !state.spymasterMode;
   render();
