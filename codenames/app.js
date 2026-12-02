@@ -94,6 +94,8 @@ let roomChannel = null;
 let lastKnownRemoteUpdatedAt = "";
 let assassinAnimationVersion = 0;
 let gameFullscreen = false;
+const lastRenderedRemaining = { red: null, blue: null };
+const scoreChangeAnimations = { red: null, blue: null };
 let pendingBlackWordId = "";
 let countWarningCardId = "";
 
@@ -518,7 +520,7 @@ function newGame({ preserveWordPool = false } = {}) {
   state.currentTeam = state.startingTeam;
   state.pendingGuessCount = null;
   state.selectedGuessCount = null;
-  state.awaitingClueCount = false;
+  state.awaitingClueCount = true;
   state.bonusEnabled = false;
   state.currentClueText = "";
   state.turnStarted = false;
@@ -1062,8 +1064,21 @@ function renderBoard() {
 
 function renderPanel() {
   const compactGuessingMode = Boolean(state.cards.length && state.settingsLocked && !state.spymasterMode && !state.gameOver);
-  els.redRemaining.textContent = remaining("red");
-  els.blueRemaining.textContent = remaining("blue");
+  for (const team of ["red", "blue"]) {
+    const count = remaining(team);
+    const number = els[`${team}Remaining`];
+    const changed = lastRenderedRemaining[team] !== null && lastRenderedRemaining[team] !== count;
+    number.textContent = count;
+    lastRenderedRemaining[team] = state.cards.length ? count : null;
+    if (changed && !state.spymasterMode && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      scoreChangeAnimations[team]?.cancel();
+      scoreChangeAnimations[team] = number.animate([
+        { transform: "scale(1)", background: "transparent" },
+        { transform: "scale(1.18)", background: "rgba(255, 255, 255, 0.4)", offset: 0.35 },
+        { transform: "scale(1)", background: "transparent" }
+      ], { duration: 700, easing: "ease-out" });
+    }
+  }
   renderScoreCards();
   const submittedParts = [];
   if (state.turnStarted && state.currentClueText) submittedParts.push(`CLUE: ${state.currentClueText.toLocaleUpperCase()}`);
@@ -1140,6 +1155,9 @@ function renderScoreCards() {
   els.blueScoreCard.disabled = true;
   els.redScoreCard.classList.toggle("active-turn", state.currentTeam === "red" && !state.gameOver);
   els.blueScoreCard.classList.toggle("active-turn", state.currentTeam === "blue" && !state.gameOver);
+  const needsSubmittedCount = state.spymasterMode && !state.gameOver && state.cards.length > 0 && state.clueLimit === 0;
+  els.redScoreCard.classList.toggle("score-count-reminder", Boolean(needsSubmittedCount && state.currentTeam === "red"));
+  els.blueScoreCard.classList.toggle("score-count-reminder", Boolean(needsSubmittedCount && state.currentTeam === "blue"));
 
   for (const team of ["red", "blue"]) {
     const clue = els[`${team}Clue`];
