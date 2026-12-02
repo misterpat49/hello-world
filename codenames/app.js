@@ -50,6 +50,7 @@ const state = {
   nextStartingTeam: null,
   pendingGuessCount: null,
   selectedGuessCount: null,
+  awaitingClueCount: false,
   bonusEnabled: false,
   settingsLocked: false,
   currentClueText: "",
@@ -517,6 +518,7 @@ function newGame({ preserveWordPool = false } = {}) {
   state.currentTeam = state.startingTeam;
   state.pendingGuessCount = null;
   state.selectedGuessCount = null;
+  state.awaitingClueCount = false;
   state.bonusEnabled = false;
   state.currentClueText = "";
   state.turnStarted = false;
@@ -632,6 +634,7 @@ function selectGuessCount(count) {
 
 function setGuessCount(count) {
   if (!Number.isInteger(count) || count < 1 || count > 9) return;
+  state.awaitingClueCount = false;
 
   const wasStarted = state.turnStarted;
   countWarningCardId = "";
@@ -661,6 +664,7 @@ function switchTurn(message) {
   state.currentTeam = state.currentTeam === "red" ? "blue" : "red";
   state.pendingGuessCount = null;
   state.selectedGuessCount = null;
+  state.awaitingClueCount = true;
   state.bonusEnabled = false;
   state.currentClueText = "";
   state.turnStarted = false;
@@ -704,7 +708,7 @@ function swapCardWord(cardId) {
 }
 
 const selectionUndoKeys = [
-  "currentTeam", "pendingGuessCount", "selectedGuessCount", "bonusEnabled",
+  "currentTeam", "pendingGuessCount", "selectedGuessCount", "awaitingClueCount", "bonusEnabled",
   "settingsLocked", "currentClueText", "turnStarted", "wrongGuessThisTurn", "lastRevealedCardId",
   "assassinBlinking", "assassinRevealVisible", "selectedAssassinCardId",
   "clueLimit", "guessesThisTurn", "correctGuessesThisTurn", "missedClues", "gameOver", "gameOverReason", "winnerTeam",
@@ -1067,6 +1071,10 @@ function renderPanel() {
   els.submittedClue.textContent = submittedParts.join(" · ");
   els.endTurnBtn.hidden = !state.spymasterMode || !state.cards.length || state.gameOver;
   els.endTurnBtn.disabled = state.pendingGuessCount !== null;
+  const needsEndTurn = state.turnStarted && !state.gameOver && (
+    state.wrongGuessThisTurn || (state.clueLimit > 0 && state.guessesThisTurn >= state.clueLimit)
+  );
+  els.endTurnBtn.classList.toggle("end-turn-reminder", needsEndTurn);
   els.gameLayout.classList.toggle("compact-guessing", compactGuessingMode);
   const firstTeam = compactGuessingMode ? state.currentTeam : state.startingTeam;
   els.redScoreCard.style.order = firstTeam === "blue" ? "2" : "1";
@@ -1087,6 +1095,12 @@ function renderPanel() {
   const clueNumberSelected = state.pendingGuessCount !== null || (state.turnStarted && state.clueLimit > 0);
   els.clueTextInput.disabled = state.gameOver || !state.cards.length || clueNumberSelected;
   els.clueTextSubmit.disabled = els.clueTextInput.disabled;
+  const remindClueCount = state.spymasterMode && state.awaitingClueCount && !state.gameOver
+    && state.selectedGuessCount === null && state.clueLimit === 0;
+  const remindSubmit = state.spymasterMode && !state.gameOver && state.selectedGuessCount !== null
+    && state.clueLimit === 0;
+  els.clueTextSubmit.classList.toggle("submit-count-reminder", remindSubmit);
+  els.guessButtons.classList.toggle("number-count-reminder", remindClueCount);
   els.clueTextInput.classList.toggle("is-submitted", Boolean(state.currentClueText && els.clueTextInput.value.trim() === state.currentClueText));
   els.wordsCard.hidden = !state.spymasterMode || state.settingsLocked;
   els.christmasWordsBtn.hidden = !state.spymasterMode || !isChristmasMode();
@@ -1100,7 +1114,8 @@ function renderPanel() {
   els.newWordsBtn.disabled = state.gameOver || !state.cards.length || state.settingsLocked;
   els.wordUpload.disabled = state.gameOver || state.settingsLocked;
 
-  els.guessButtons.querySelectorAll("button").forEach((button) => {
+  els.guessButtons.querySelectorAll("button").forEach((button, index) => {
+    button.style.setProperty("--number-reminder-delay", `${index * 0.16}s`);
     const count = Number(button.dataset.count);
     const selected = count === state.pendingGuessCount || count === state.selectedGuessCount;
     button.disabled = state.gameOver || !state.cards.length || !state.spymasterMode || state.pendingGuessCount !== null || (state.turnStarted && state.clueLimit > 0);

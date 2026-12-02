@@ -1393,3 +1393,34 @@ body.fit-screen.guessing-fullscreen.game-finished .word-card {
 
 .christmas-mode-button { width: 100%; margin-top: 0.75rem; }
 .christmas-mode-button[hidden] { display: none; }
+
+@keyframes endTurnReminder {
+  0%, 100% { background: #293241; color: #fff; box-shadow: 0 0 0 0 transparent; }
+  50% { background: #ffe082; color: #4a3000; box-shadow: 0 0 0 4px rgba(225, 155, 0, 0.4); }
+}
+.end-turn-button.end-turn-reminder {
+  border-color: #b87900;
+  animation: endTurnReminder 1.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .end-turn-button.end-turn-reminder {
+    animation: none;
+    background: #ffe082;
+    color: #4a3000;
+    box-shadow: 0 0 0 3px rgba(225, 155, 0, 0.4);
+  }
+}
+
+.submit-count-reminder { animation: endTurnReminder 1.2s ease-in-out infinite; }
+@keyframes numberCountReminder {
+  0%, 16%, 100% { background: #fff; color: var(--ink); box-shadow: none; }
+  8% { background: #fff0bd; color: #754300; box-shadow: inset 0 0 0 2px #d8b661; }
+}
+.number-count-reminder button {
+  animation: numberCountReminder 2.4s ease-in-out infinite;
+  animation-delay: var(--number-reminder-delay, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .submit-count-reminder { animation: none; background: #ffe082; color: #4a3000; }
+  .number-count-reminder button { animation: none; box-shadow: inset 0 0 0 1px #d8b661; }
+}
