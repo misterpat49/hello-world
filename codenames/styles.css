@@ -1338,3 +1338,58 @@ body:is(.guessing-mode, .spymaster-mode) .score-card > .guess-badge:not(.team-cl
   overflow-wrap: anywhere;
   text-overflow: clip;
 }
+
+/* Fit the complete game and its controls, including expanded warnings, in the viewport. */
+html:has(body.fit-screen), body.fit-screen {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+body.fit-screen .app-shell {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: var(--layout-width, calc(100vw - 16px));
+  margin: 0;
+  padding: 0.5rem 0 3.5rem;
+  transform: translateX(-50%) scale(var(--screen-scale, 1));
+  transform-origin: top center;
+}
+body.fit-screen .codenames-footer {
+  position: static;
+  margin-top: 0.75rem;
+}
+body.fit-screen .exit-fullscreen-button {
+  position: absolute;
+  bottom: 0.5rem;
+  right: 0.5rem;
+}
+body.fit-screen.guessing-fullscreen.game-finished .game-layout {
+  height: auto;
+  grid-template-rows: auto auto;
+}
+body.fit-screen.guessing-fullscreen.game-finished .board { height: auto; }
+body.fit-screen.guessing-fullscreen.game-finished .word-card {
+  aspect-ratio: 1.78 / 1;
+  min-height: 2.9rem;
+}
+
+.topbar-return {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.6rem;
+  border: 1px solid #293241;
+  border-radius: 8px;
+  background: #293241;
+  color: #fff;
+  padding: 0.65rem 0.9rem;
+  font: inherit;
+  text-decoration: none;
+}
+.topbar-return[hidden] { display: none; }
+.topbar-return:hover { background: #3a4659; }
+
+.christmas-mode-button { width: 100%; margin-top: 0.75rem; }
+.christmas-mode-button[hidden] { display: none; }

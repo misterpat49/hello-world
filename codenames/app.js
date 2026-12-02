@@ -38,7 +38,6 @@ const SUPABASE_URL = "https://aagpivdjxecaejuilhaf.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFhZ3BpdmRqeGVjYWVqdWlsaGFmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkxNjU1MDUsImV4cCI6MjA5NDc0MTUwNX0.lkx1UhkuKOz367Ns6Rpuczl2aqbC1eRc6dikvK1hx2Q";
 const supabaseClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const LOCAL_VIEW_STORAGE_KEY = "pendy-codenames-view-settings";
-const BOX_OFFICE_HOME_URL = "../index.html";
 
 const state = {
   words: [...SAMPLE_WORDS],
@@ -157,11 +156,7 @@ const els = {
   joinRoomForm: document.querySelector("#joinRoomForm"),
   copyRoomLinkBtn: document.querySelector("#copyRoomLinkBtn"),
   newRoomBtn: document.querySelector("#newRoomBtn"),
-  boxOfficeReturnLink: document.querySelector("#boxOfficeReturnLink"),
-  boxOfficeFooter: document.querySelector(".codenames-footer"),
-  boxOfficeReturnWarning: document.querySelector("#boxOfficeReturnWarning"),
-  confirmReturnHomeBtn: document.querySelector("#confirmReturnHomeBtn"),
-  cancelReturnHomeBtn: document.querySelector("#cancelReturnHomeBtn")
+  boxOfficeReturnLink: document.querySelector("#boxOfficeReturnLink")
 };
 
 function generateGameRoomId() {
@@ -506,7 +501,8 @@ function localizeText(text) {
     .replace(/\bblack word\b/g, "naughty word");
 }
 
-function newGame() {
+function newGame({ preserveWordPool = false } = {}) {
+  if (!preserveWordPool) state.christmasWordsOnly = false;
   pendingBlackWordId = "";
   countWarningCardId = "";
   const totalCards = state.boardSize * state.boardSize;
@@ -546,7 +542,7 @@ function newGame() {
   state.missedClues = { red: 0, blue: 0 };
   state.clueTurns.red = 0;
   state.clueTurns.blue = 0;
-  state.spymasterMode = false;
+  state.spymasterMode = true;
   state.swapMode = false;
   state.wordsSwapped = false;
 
@@ -566,7 +562,7 @@ function newGame() {
 
 function newWords() {
   const wasSpymasterMode = state.spymasterMode;
-  newGame();
+  newGame({ preserveWordPool: true });
   state.spymasterMode = wasSpymasterMode;
   render();
 }
@@ -894,6 +890,26 @@ function wordScale(word) {
   return 1;
 }
 
+let screenFitFrame = null;
+function scheduleScreenFit() {
+  if (screenFitFrame !== null) return;
+  screenFitFrame = window.requestAnimationFrame(() => {
+    screenFitFrame = null;
+    const shell = document.querySelector(".app-shell");
+    const viewport = window.visualViewport;
+    const width = viewport?.width || window.innerWidth;
+    const height = viewport?.height || window.innerHeight;
+    // Keep a useful layout width, then fit the complete layout into the viewport.
+    const layoutWidth = Math.min(1880, Math.max(640, width - 16));
+    shell.style.setProperty("--layout-width", `${layoutWidth}px`);
+    const naturalHeight = shell.offsetHeight;
+    const scale = Math.min(1, (width - 8) / layoutWidth, (height - 8) / Math.max(1, naturalHeight));
+    shell.style.setProperty("--screen-scale", String(Math.max(0.01, scale)));
+  });
+}
+window.addEventListener("resize", scheduleScreenFit);
+window.visualViewport?.addEventListener("resize", scheduleScreenFit);
+
 function render() {
   renderGameRoom();
   renderMode();
@@ -903,6 +919,7 @@ function render() {
   renderGameOverBanner();
   renderAssassinReveal();
   scheduleGameSave();
+  scheduleScreenFit();
 }
 
 function renderGridSize() {
@@ -912,6 +929,7 @@ function renderGridSize() {
 }
 
 function renderMode() {
+  scheduleScreenFit();
   const scoreParent = state.spymasterMode ? els.boardWrap : els.panel;
   if (els.scoreStrip.parentElement !== scoreParent) {
     if (state.spymasterMode) scoreParent.append(els.scoreStrip);
@@ -929,6 +947,9 @@ function renderMode() {
   els.fullscreenBtn.setAttribute("aria-pressed", String(gameFullscreen));
   els.exitFullscreenBtn.hidden = !gameFullscreen;
   const enabled = document.body.classList.contains("christmas-mode");
+  els.newGameBtn.hidden = !state.spymasterMode;
+  els.newSessionBtn.hidden = !state.spymasterMode;
+  els.christmasModeBtn.hidden = !state.spymasterMode;
   els.christmasModeBtn.classList.toggle("is-active", enabled);
   els.christmasModeBtn.setAttribute("aria-pressed", String(enabled));
   els.christmasModeBtn.textContent = enabled ? "Christmas mode on" : "Christmas mode off";
@@ -939,7 +960,7 @@ function renderMode() {
   document.title = els.appTitle.textContent;
   els.gameStatus.textContent = localizeText(state.statusText);
   els.gameStatus.hidden = !state.spymasterMode;
-  els.boxOfficeFooter.hidden = !state.spymasterMode;
+  els.boxOfficeReturnLink.hidden = !state.spymasterMode;
 }
 
 function getBoardModeButtonText() {
@@ -1053,7 +1074,7 @@ function renderPanel() {
   els.redScoreCard.classList.toggle("assassin-loser", state.assassinLoserTeam === "red");
   els.blueScoreCard.classList.toggle("assassin-loser", state.assassinLoserTeam === "blue");
 
-  els.boardModeBtn.disabled = !state.cards.length;
+  els.boardModeBtn.disabled = false;
   els.boardModeBtn.textContent = getBoardModeButtonText();
   els.swapWordsBtn.hidden = !state.spymasterMode || !state.cards.length || state.settingsLocked || state.gameOver;
   els.swapWordsBtn.classList.toggle("is-active", state.swapMode);
@@ -1132,30 +1153,6 @@ function recordSessionWin(winner) {
   if (state.gameWinRecorded || !winner) return;
   state.sessionWins[winner] += 1;
   state.gameWinRecorded = true;
-}
-
-function hasActiveGameForReturn() {
-  return state.cards.length > 0 && !state.gameOver;
-}
-
-function returnToBoxOffice() {
-  window.location.href = els.boxOfficeReturnLink?.href || BOX_OFFICE_HOME_URL;
-}
-
-function requestBoxOfficeReturn(event) {
-  event.preventDefault();
-  if (hasActiveGameForReturn()) {
-    state.sessionWarningVisible = false;
-    state.newGameWarningVisible = false;
-    if (els.boxOfficeReturnWarning) els.boxOfficeReturnWarning.hidden = false;
-    render();
-    return;
-  }
-  returnToBoxOffice();
-}
-
-function cancelBoxOfficeReturn() {
-  if (els.boxOfficeReturnWarning) els.boxOfficeReturnWarning.hidden = true;
 }
 
 function requestNewGame() {
@@ -1335,9 +1332,11 @@ els.joinRoomForm.addEventListener("submit", (event) => {
 });
 els.copyRoomLinkBtn.addEventListener("click", copyGameRoomLink);
 els.newRoomBtn.addEventListener("click", () => switchGameRoom(generateGameRoomId()));
-els.boxOfficeReturnLink.addEventListener("click", requestBoxOfficeReturn);
-els.confirmReturnHomeBtn.addEventListener("click", returnToBoxOffice);
-els.cancelReturnHomeBtn.addEventListener("click", cancelBoxOfficeReturn);
 
+document.body.classList.add("fit-screen");
+const screenFitObserver = new ResizeObserver(scheduleScreenFit);
+screenFitObserver.observe(document.querySelector(".app-shell"));
+document.fonts?.ready.then(scheduleScreenFit);
 loadLocalViewSettings();
 switchGameRoom(getInitialGameRoomId());
+scheduleScreenFit();
