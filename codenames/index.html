@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Pendy Codenames</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261203-festive-large-card-type1">
   </head>
   <body>
 
@@ -19,11 +19,27 @@
         </div>
 
         <div class="controls">
-          <button id="swapWordsBtn" type="button" aria-pressed="false" hidden>Swap words</button>
-          <button id="boardModeBtn" type="button" disabled>Show spymaster mode</button>
-          <button id="christmasModeBtn" type="button" aria-pressed="false">Christmas mode off</button>
-          <button id="newGameBtn" type="button">New game</button>
-          <button id="newSessionBtn" type="button">New session</button>
+          <button id="fullscreenBtn" type="button" aria-pressed="false" hidden>Full screen</button>
+          <button id="boardModeBtn" type="button">Show spymaster mode</button>
+          <button id="newGameBtn" type="button" hidden>New game</button>
+          <button id="newSessionBtn" type="button" hidden>New session</button>
+          <a id="boxOfficeReturnLink" class="topbar-return" href="https://www.pendyboxoffice.com/index.html?contest=winter-2026#top" hidden>Return to Box Office</a>
+        </div>
+      </section>
+
+      <section class="room-panel" aria-label="Game room">
+        <div class="room-id-card">
+          <span>Game ID</span>
+          <strong id="gameRoomLabel">------</strong>
+        </div>
+        <form id="joinRoomForm" class="room-form">
+          <label for="gameRoomInput">Join game</label>
+          <input id="gameRoomInput" type="text" maxlength="12" autocomplete="off" spellcheck="false" placeholder="Enter ID">
+          <button type="submit">Join</button>
+        </form>
+        <div class="room-actions">
+          <button id="copyRoomLinkBtn" type="button">Copy game link</button>
+          <button id="newRoomBtn" type="button">New game ID</button>
         </div>
       </section>
 
@@ -47,20 +63,25 @@
         <strong id="assassinRevealWord"></strong>
       </div>
 
+      <button id="exitFullscreenBtn" class="exit-fullscreen-button" type="button" hidden>Exit full screen</button>
       <section class="game-layout">
         <aside class="panel" aria-label="Game state">
           <div class="score-strip">
             <button id="redScoreCard" class="score-card red" type="button">
               <span id="redScoreLabel">Red</span>
               <strong id="redRemaining">0</strong>
+              <em id="redClue" class="team-clue guess-badge" hidden></em>
               <em id="redGuessBadge" class="guess-badge" hidden>0 guesses</em>
               <small id="redOverallWins" class="overall-wins">Overall wins: 0</small>
+              <small id="redMissedClues" class="missed-clues">Missed clues: 0</small>
             </button>
             <button id="blueScoreCard" class="score-card blue" type="button">
               <span id="blueScoreLabel">Blue</span>
               <strong id="blueRemaining">0</strong>
+              <em id="blueClue" class="team-clue guess-badge" hidden></em>
               <em id="blueGuessBadge" class="guess-badge" hidden>0 guesses</em>
               <small id="blueOverallWins" class="overall-wins">Overall wins: 0</small>
+              <small id="blueMissedClues" class="missed-clues">Missed clues: 0</small>
             </button>
           </div>
           <div id="gameOverBanner" class="game-over-banner" hidden>
@@ -98,12 +119,7 @@
           </div>
 
           <div class="clue-card">
-            <span class="eyebrow">Clue</span>
-            <form id="clueTextForm" class="clue-text-form">
-              <input id="clueTextInput" type="text" placeholder="optional" autocomplete="off" aria-label="Optional clue text">
-              <button type="submit">Submit</button>
-            </form>
-            <div id="guessButtons" class="guess-buttons" aria-label="Select clue count">
+            <div id="guessButtons" class="guess-buttons" aria-label="Optional clue count">
               <button type="button" data-count="1">1</button>
               <button type="button" data-count="2">2</button>
               <button type="button" data-count="3">3</button>
@@ -114,19 +130,21 @@
               <button type="button" data-count="8">8</button>
               <button type="button" data-count="9">9</button>
             </div>
-            <div id="bonusChoice" class="bonus-choice" hidden>
-              <p id="bonusText">Team adding an extra guess?</p>
-              <div class="bonus-actions">
-              <button id="noBonusBtn" type="button">No extra</button>
-                <button id="yesBonusBtn" type="button">Add extra</button>
-              </div>
-            </div>
+            <form id="clueTextForm" class="clue-text-form">
+              <input id="clueTextInput" type="text" placeholder="clue (optional)" autocomplete="off" aria-label="Optional clue text">
+              <button type="submit">Submit</button>
+            </form>
+            <p class="spymaster-instructions">Tell your team your clue and number of words. Ask them how many they would like to guess. They are allowed to say one more than you offered. Then submit this number. You can enter the clue as well, optionally.</p>
+            <button id="endTurnBtn" class="end-turn-button" type="button" hidden>End turn</button>
+            <button id="christmasModeBtn" class="christmas-mode-button" type="button" aria-pressed="false" hidden>Christmas mode off</button>
           </div>
 
           <div class="words-card">
             <span class="eyebrow">Words</span>
             <div class="words-actions">
+              <button id="christmasWordsBtn" type="button" aria-pressed="false" hidden>Christmas words</button>
               <button id="newWordsBtn" class="new-words-button" type="button">Pick new words</button>
+              <button id="swapWordsBtn" type="button" aria-pressed="false" hidden>Swap words</button>
               <label class="file-control">
                 <input id="wordUpload" type="file" accept=".txt,.csv,.json">
                 Upload words
@@ -140,10 +158,13 @@
           <div id="board" class="board" aria-live="polite"></div>
         </section>
       </section>
+
+
     </main>
 
 
 
-    <script src="app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js?v=20261203-wide-board1"></script>
   </body>
 </html>
