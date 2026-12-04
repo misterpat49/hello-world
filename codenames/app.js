@@ -37,11 +37,12 @@ const TEAM_LABELS = {
 const SUPABASE_URL = "https://aagpivdjxecaejuilhaf.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFhZ3BpdmRqeGVjYWVqdWlsaGFmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkxNjU1MDUsImV4cCI6MjA5NDc0MTUwNX0.lkx1UhkuKOz367Ns6Rpuczl2aqbC1eRc6dikvK1hx2Q";
 const supabaseClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-const LOCAL_VIEW_STORAGE_KEY = "pendy-codenames-view-settings";
 
 const state = {
   words: [...SAMPLE_WORDS],
+  sessionAddedWords: [],
   christmasWordsOnly: false,
+  christmasMode: false,
   boardSize: 5,
   assassinCount: 1,
   cards: [],
@@ -54,6 +55,8 @@ const state = {
   bonusEnabled: false,
   settingsLocked: false,
   currentClueText: "",
+  revealPreviousClues: false,
+  clueHistory: { red: [], blue: [] },
   turnStarted: false,
   wrongGuessThisTurn: false,
   lastRevealedCardId: null,
@@ -98,6 +101,7 @@ const lastRenderedRemaining = { red: null, blue: null };
 const scoreChangeAnimations = { red: null, blue: null };
 let pendingBlackWordId = "";
 let countWarningCardId = "";
+let addingSessionWords = false;
 
 const els = {
   board: document.querySelector("#board"),
@@ -121,6 +125,9 @@ const els = {
   assassinReveal: document.querySelector("#assassinReveal"),
   assassinRevealWord: document.querySelector("#assassinRevealWord"),
   redClue: document.querySelector("#redClue"),
+  redClueHistory: document.querySelector("#redClueHistory"),
+  blueClueHistory: document.querySelector("#blueClueHistory"),
+  revealPreviousClues: document.querySelector("#revealPreviousClues"),
   blueClue: document.querySelector("#blueClue"),
   redMissedClues: document.querySelector("#redMissedClues"),
   blueMissedClues: document.querySelector("#blueMissedClues"),
@@ -132,6 +139,11 @@ const els = {
   redRemaining: document.querySelector("#redRemaining"),
   blueRemaining: document.querySelector("#blueRemaining"),
   wordUpload: document.querySelector("#wordUpload"),
+  addWordsBtn: document.querySelector("#addWordsBtn"),
+  addWordsForm: document.querySelector("#addWordsForm"),
+  addWordsInput: document.querySelector("#addWordsInput"),
+  addWordsStatus: document.querySelector("#addWordsStatus"),
+  cancelAddWordsBtn: document.querySelector("#cancelAddWordsBtn"),
   boardSizeSelect: document.querySelector("#boardSizeSelect"),
   assassinCountLabel: document.querySelector("#assassinCountLabel"),
   assassinCountSelect: document.querySelector("#assassinCountSelect"),
@@ -205,14 +217,14 @@ function getInitialGameRoomId() {
 }
 
 function resetStateToDefaults() {
-  const christmasEnabled = isChristmasMode();
+  closeAddWords();
   pendingBlackWordId = "";
   countWarningCardId = "";
   Object.keys(state).forEach((key) => delete state[key]);
   Object.assign(state, JSON.parse(JSON.stringify(DEFAULT_STATE)));
   els.clueTextInput.value = "";
   els.clueTextInput.classList.remove("is-submitted");
-  document.body.classList.toggle("christmas-mode", christmasEnabled);
+  document.body.classList.toggle("christmas-mode", state.christmasMode);
 }
 
 function serializableGameState() {
@@ -237,9 +249,14 @@ function applyGameState(savedState) {
   Object.assign(state, { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...savedState });
   Object.assign(state, localViewState);
   if (!Array.isArray(state.words) || !state.words.length) state.words = [...SAMPLE_WORDS];
+  if (!Array.isArray(state.sessionAddedWords)) state.sessionAddedWords = [];
   if (!state.sessionWins) state.sessionWins = { red: 0, blue: 0 };
   if (!state.clueTurns) state.clueTurns = { red: 0, blue: 0 };
   state.missedClues = { red: 0, blue: 0, ...savedState.missedClues };
+  state.clueHistory = {
+    red: Array.isArray(savedState.clueHistory?.red) ? savedState.clueHistory.red : [],
+    blue: Array.isArray(savedState.clueHistory?.blue) ? savedState.clueHistory.blue : []
+  };
   if (savedState.correctGuessesThisTurn === undefined) {
     const recentSelections = (state.revealHistory || []).slice(-state.guessesThisTurn);
     state.correctGuessesThisTurn = state.guessesThisTurn > 0 ? recentSelections.filter(({ cardId }) =>
@@ -459,24 +476,7 @@ function buildRoles(startingTeam, boardSize, assassinCount) {
 }
 
 function isChristmasMode() {
-  return document.body.classList.contains("christmas-mode");
-}
-
-function loadLocalViewSettings() {
-  try {
-    const settings = JSON.parse(localStorage.getItem(LOCAL_VIEW_STORAGE_KEY));
-    document.body.classList.toggle("christmas-mode", Boolean(settings?.christmasMode));
-  } catch (error) {
-    console.warn("Could not load Codenames view settings", error);
-  }
-}
-
-function saveLocalViewSettings() {
-  try {
-    localStorage.setItem(LOCAL_VIEW_STORAGE_KEY, JSON.stringify({ christmasMode: isChristmasMode() }));
-  } catch (error) {
-    console.warn("Could not save Codenames view settings", error);
-  }
+  return Boolean(state.christmasMode);
 }
 
 function teamLabel(team) {
@@ -505,6 +505,7 @@ function localizeText(text) {
 }
 
 function newGame({ preserveWordPool = false } = {}) {
+  closeAddWords();
   if (!preserveWordPool) state.christmasWordsOnly = false;
   pendingBlackWordId = "";
   countWarningCardId = "";
@@ -544,6 +545,7 @@ function newGame({ preserveWordPool = false } = {}) {
   state.sessionWarningVisible = false;
   state.newGameWarningVisible = false;
   state.missedClues = { red: 0, blue: 0 };
+  state.clueHistory = { red: [], blue: [] };
   state.clueTurns.red = 0;
   state.clueTurns.blue = 0;
   state.spymasterMode = true;
@@ -660,6 +662,11 @@ function setGuessCount(count) {
 
 function switchTurn(message) {
   if (state.gameOver || !state.currentTeam) return;
+  if (state.turnStarted && state.currentClueText.trim()) {
+    state.clueHistory[state.currentTeam].push({
+      clue: state.currentClueText.trim(), number: state.clueLimit > 0 ? state.clueLimit : null
+    });
+  }
   if (state.turnStarted && state.clueLimit > 0) {
     state.missedClues[state.currentTeam] += Math.max(0, state.clueLimit - state.correctGuessesThisTurn);
   }
@@ -896,6 +903,43 @@ function wordScale(word) {
   return 1;
 }
 
+function fitCardLabels() {
+  const entries = Array.from(els.board.querySelectorAll(".word-card")).flatMap(card => {
+    const label = card.firstElementChild;
+    if (!label || !label.textContent) return [];
+    const style = getComputedStyle(card);
+    const paddingX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+    const paddingY = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+    const actions = card.querySelector(".black-word-actions");
+    const extraHeight = (actions?.offsetHeight || 0) + (actions ? 8 : 0);
+    const width = Math.max(1, card.clientWidth - paddingX - 12);
+    const height = Math.max(1, card.clientHeight - paddingY - extraHeight - 12);
+    label.style.maxWidth = `${width}px`;
+    label.style.width = `${width}px`;
+    return [{ card, label, width, height }];
+  });
+  if (!entries.length) return;
+  // One size for the entire board: every word and every wrapped line must fit.
+  const applySize = size => {
+    entries.forEach(({ card, label }) => {
+      label.style.fontSize = `${size}px`;
+      card.style.setProperty("--card-word-font", `${size}px`);
+    });
+
+  };
+  let low = 1;
+  let high = Math.max(1, Math.min(...entries.map(({ height }) => height / 1.05)));
+  for (let step = 0; step < 12; step += 1) {
+    const mid = (low + high) / 2;
+    applySize(mid);
+    const allFit = entries.every(({ label, width, height }) =>
+      label.scrollWidth <= width + 0.5 && label.scrollHeight <= height + 0.5);
+    if (allFit) low = mid;
+    else high = mid;
+  }
+  applySize(low);
+}
+
 let screenFitFrame = null;
 function scheduleScreenFit() {
   if (screenFitFrame !== null) return;
@@ -908,16 +952,25 @@ function scheduleScreenFit() {
     // Keep a useful layout width, then fit the complete layout into the viewport.
     const layoutWidth = Math.max(640, width - 16);
     shell.style.setProperty("--layout-width", `${layoutWidth}px`);
+    // Measure the layout from stable base lettering before fitting the new card sizes.
+    els.board.querySelectorAll(".word-card > span:first-child").forEach(label => {
+      label.style.fontSize = "1rem";
+      label.style.width = "";
+      label.style.maxWidth = "";
+    });
     shell.classList.remove("wide-board");
     if (width >= 1000 && height >= 500 && state.cards.length) {
       const boardHeight = els.board.offsetHeight;
       const overhead = state.spymasterMode
         ? shell.offsetHeight - els.gameLayout.offsetHeight + els.boardWrap.offsetHeight - boardHeight
         : shell.offsetHeight - boardHeight;
-      const availableHeight = Math.max(state.boardSize * 28, height - 12 - overhead);
+      const rowGap = parseFloat(getComputedStyle(els.board).rowGap) || 0;
+      const minimumBoardHeight = state.boardSize * 56 + (state.boardSize - 1) * rowGap;
+      const availableHeight = Math.max(minimumBoardHeight, height - 12 - overhead);
       shell.style.setProperty("--fit-board-height", `${availableHeight}px`);
       shell.classList.add("wide-board");
     }
+    fitCardLabels();
     const naturalHeight = shell.offsetHeight;
     const scale = Math.min(1, (width - 8) / layoutWidth, (height - 8) / Math.max(1, naturalHeight));
     shell.style.setProperty("--screen-scale", String(Math.max(0.01, scale)));
@@ -962,7 +1015,8 @@ function renderMode() {
   els.fullscreenBtn.hidden = !state.cards.length;
   els.fullscreenBtn.setAttribute("aria-pressed", String(gameFullscreen));
   els.exitFullscreenBtn.hidden = !gameFullscreen;
-  const enabled = document.body.classList.contains("christmas-mode");
+  const enabled = isChristmasMode();
+  document.body.classList.toggle("christmas-mode", enabled);
   els.newGameBtn.hidden = !state.spymasterMode;
   els.newSessionBtn.hidden = !state.spymasterMode;
   els.christmasModeBtn.hidden = !state.spymasterMode;
@@ -1009,10 +1063,6 @@ function renderBoard() {
     const isAssassinFinaleCard = state.assassinBlinking && state.gameOverReason === "assassin";
     const showRoleColor = card.revealed || state.gameOver || state.spymasterMode;
     const wasUnchosen = (state.gameOver || state.spymasterMode) && !card.revealed;
-    const helpedOpponent = card.revealed
-      && ["red", "blue"].includes(card.role)
-      && card.revealedBy
-      && card.revealedBy !== card.role;
     button.type = "button";
     button.className = [
       "word-card",
@@ -1050,13 +1100,6 @@ function renderBoard() {
       button.append(actions);
     }
 
-    if (helpedOpponent) {
-      const thanks = document.createElement("span");
-      thanks.className = "thanks-badge";
-      thanks.textContent = `Thanks, ${teamLabel(card.revealedBy)}!`;
-      button.append(thanks);
-    }
-
     button.style.setProperty("--word-scale", confirmingBlackWord ? 1 : wordScale(card.word));
     button.disabled = state.swapMode && !state.settingsLocked && !state.gameOver
       ? false
@@ -1070,6 +1113,7 @@ function renderBoard() {
   });
 
   els.board.append(fragment);
+  scheduleScreenFit();
 }
 
 function renderPanel() {
@@ -1116,6 +1160,7 @@ function renderPanel() {
   els.sessionWarning.hidden = !state.sessionWarningVisible;
   els.newGameWarning.hidden = !state.newGameWarningVisible;
   els.setupCard.hidden = !state.spymasterMode;
+  els.revealPreviousClues.checked = state.revealPreviousClues;
   els.clueCard.hidden = !state.spymasterMode;
   const clueNumberSelected = state.pendingGuessCount !== null || (state.turnStarted && state.clueLimit > 0);
   els.clueTextInput.disabled = state.gameOver || !state.cards.length || clueNumberSelected;
@@ -1138,6 +1183,9 @@ function renderPanel() {
   els.guessButtons.hidden = !state.spymasterMode || state.pendingGuessCount !== null || (state.turnStarted && state.clueLimit > 0);
   els.newWordsBtn.disabled = state.gameOver || !state.cards.length || state.settingsLocked;
   els.wordUpload.disabled = state.gameOver || state.settingsLocked;
+  els.addWordsBtn.disabled = state.gameOver || state.settingsLocked;
+  els.addWordsBtn.setAttribute("aria-expanded", String(addingSessionWords));
+  els.addWordsForm.hidden = !addingSessionWords || !state.spymasterMode || state.settingsLocked || state.gameOver;
 
   els.guessButtons.querySelectorAll("button").forEach((button, index) => {
     button.style.setProperty("--number-reminder-delay", `${index * 0.16}s`);
@@ -1170,6 +1218,11 @@ function renderScoreCards() {
   els.blueScoreCard.classList.toggle("score-count-reminder", Boolean(needsSubmittedCount && state.currentTeam === "blue"));
 
   for (const team of ["red", "blue"]) {
+    const history = els[`${team}ClueHistory`];
+    const previousClues = state.clueHistory[team];
+    history.hidden = !state.revealPreviousClues || previousClues.length === 0;
+    history.textContent = previousClues.map(entry =>
+      `${entry.clue.toLocaleUpperCase()} · ${entry.number ?? "—"}`).join("\n");
     const clue = els[`${team}Clue`];
     clue.hidden = state.currentTeam !== team || !state.turnStarted || !state.currentClueText;
     clue.textContent = state.currentClueText ? state.currentClueText.toLocaleUpperCase() : "";
@@ -1227,6 +1280,10 @@ function newSession() {
 }
 
 function confirmNewSession() {
+  const additions = new Set(state.sessionAddedWords.map(sessionWordKey));
+  state.words = state.words.filter(word => !additions.has(sessionWordKey(word)));
+  state.sessionAddedWords = [];
+  closeAddWords();
   state.revealHistory = [];
   state.sessionWins = { red: 0, blue: 0 };
   state.sessionWarningVisible = false;
@@ -1260,6 +1317,53 @@ function renderAssassinReveal() {
   els.assassinRevealWord.textContent = selectedCard ? selectedCard.word : "";
 }
 
+function sessionWordKey(word) {
+  return word.trim().replace(/\s+/g, " ").toLocaleLowerCase();
+}
+
+function closeAddWords() {
+  addingSessionWords = false;
+  els.addWordsInput.value = "";
+  els.addWordsStatus.textContent = "";
+}
+
+els.addWordsBtn.addEventListener("click", () => {
+  if (!state.spymasterMode || state.settingsLocked || state.gameOver) return;
+  addingSessionWords = !addingSessionWords;
+  render();
+  if (addingSessionWords) els.addWordsInput.focus({ preventScroll: true });
+});
+els.cancelAddWordsBtn.addEventListener("click", () => {
+  closeAddWords();
+  render();
+});
+els.addWordsForm.addEventListener("submit", event => {
+  event.preventDefault();
+  if (!state.spymasterMode || state.settingsLocked || state.gameOver) return;
+  const entered = parseWords(els.addWordsInput.value);
+  if (!entered.length) {
+    els.addWordsStatus.textContent = "Enter at least one word or phrase.";
+    return;
+  }
+  const existing = new Set(state.words.map(sessionWordKey));
+  const additions = [];
+  for (const value of entered) {
+    const word = value.replace(/\s+/g, " ");
+    const key = sessionWordKey(word);
+    if (existing.has(key)) continue;
+    existing.add(key);
+    additions.push(word);
+  }
+  state.words.push(...additions);
+  state.sessionAddedWords.push(...additions);
+  els.addWordsInput.value = "";
+  els.addWordsStatus.textContent = additions.length
+    ? `Added ${additions.length} new word${additions.length === 1 ? "" : "s"}. Available for new deals and swaps this session.`
+    : "All entered words are already in the database. No words added.";
+  render();
+  saveGameStateNow();
+});
+
 els.wordUpload.addEventListener("change", async (event) => {
   const file = event.target.files[0];
   if (!file) return;
@@ -1272,6 +1376,7 @@ els.wordUpload.addEventListener("change", async (event) => {
       return;
     }
     state.words = words;
+    state.sessionAddedWords = [];
     setStatus(`Loaded ${words.length} words from ${file.name}.`);
     newGame();
   } catch (error) {
@@ -1301,10 +1406,15 @@ els.assassinCountSelect.addEventListener("change", (event) => {
   }
 });
 
-els.christmasModeBtn.addEventListener("click", () => {
-  document.body.classList.toggle("christmas-mode");
-  saveLocalViewSettings();
+els.revealPreviousClues.addEventListener("change", () => {
+  state.revealPreviousClues = els.revealPreviousClues.checked;
   render();
+  saveGameStateNow();
+});
+els.christmasModeBtn.addEventListener("click", () => {
+  state.christmasMode = !state.christmasMode;
+  render();
+  saveGameStateNow();
 });
 els.newGameBtn.addEventListener("click", requestNewGame);
 els.newSessionBtn.addEventListener("click", newSession);
@@ -1380,6 +1490,5 @@ document.body.classList.add("fit-screen");
 const screenFitObserver = new ResizeObserver(scheduleScreenFit);
 screenFitObserver.observe(document.querySelector(".app-shell"));
 document.fonts?.ready.then(scheduleScreenFit);
-loadLocalViewSettings();
 switchGameRoom(getInitialGameRoomId());
 scheduleScreenFit();

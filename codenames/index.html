@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Pendy Codenames</title>
-    <link rel="stylesheet" href="styles.css?v=20261203-festive-large-card-type1">
+    <link rel="stylesheet" href="styles.css?v=20261203-add-session-words1">
   </head>
   <body>
 
@@ -74,6 +74,7 @@
               <em id="redGuessBadge" class="guess-badge" hidden>0 guesses</em>
               <small id="redOverallWins" class="overall-wins">Overall wins: 0</small>
               <small id="redMissedClues" class="missed-clues">Missed clues: 0</small>
+              <small id="redClueHistory" class="previous-clues" aria-label="Previous clues" hidden></small>
             </button>
             <button id="blueScoreCard" class="score-card blue" type="button">
               <span id="blueScoreLabel">Blue</span>
@@ -82,6 +83,7 @@
               <em id="blueGuessBadge" class="guess-badge" hidden>0 guesses</em>
               <small id="blueOverallWins" class="overall-wins">Overall wins: 0</small>
               <small id="blueMissedClues" class="missed-clues">Missed clues: 0</small>
+              <small id="blueClueHistory" class="previous-clues" aria-label="Previous clues" hidden></small>
             </button>
           </div>
           <div id="gameOverBanner" class="game-over-banner" hidden>
@@ -116,6 +118,7 @@
               </label>
             </div>
             <p class="setup-warning">Changing these will reset your words. Not available once new game begins.</p>
+            <label class="previous-clues-setting"><input id="revealPreviousClues" type="checkbox"> Reveal previous clues</label>
           </div>
 
           <div class="clue-card">
@@ -149,7 +152,18 @@
                 <input id="wordUpload" type="file" accept=".txt,.csv,.json">
                 Upload words
               </label>
+              <button id="addWordsBtn" type="button" aria-expanded="false" aria-controls="addWordsForm">Add words</button>
             </div>
+            <form id="addWordsForm" class="add-words-form" hidden>
+              <label for="addWordsInput">Add words for this session</label>
+              <textarea id="addWordsInput" rows="3" placeholder="One word or phrase per line, or separated by commas"></textarea>
+              <p>Added to the existing word pool. Existing words are ignored.</p>
+              <div class="add-words-actions">
+                <button type="submit">Add to session</button>
+                <button id="cancelAddWordsBtn" type="button">Cancel</button>
+              </div>
+              <p id="addWordsStatus" role="status" aria-live="polite"></p>
+            </form>
           </div>
 
         </aside>
@@ -165,6 +179,6 @@
 
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="app.js?v=20261203-wide-board1"></script>
+    <script src="app.js?v=20261203-add-session-words1"></script>
   </body>
 </html>

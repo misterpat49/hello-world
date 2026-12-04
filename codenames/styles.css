@@ -909,21 +909,6 @@ h1 {
   opacity: 1;
 }
 
-.thanks-badge {
-  position: absolute;
-  left: 50%;
-  bottom: 0.45rem;
-  transform: translateX(-50%);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
-  color: var(--ink);
-  font-size: clamp(0.45rem, calc(2.8rem / var(--grid-size, 5)), 0.62rem);
-  font-weight: 900;
-  line-height: 1;
-  padding: 0.28rem 0.38rem;
-  text-transform: none;
-  box-shadow: 0 4px 10px rgba(31, 38, 51, 0.18);
-}
 
 @keyframes winnerBlink {
   0%,
@@ -1487,3 +1472,65 @@ body.christmas-mode .word-card.count-reminder > span:first-child {
   font-family: inherit;
   font-style: normal;
 }
+
+/* Keep intrinsic control and card contents inside their assigned grid columns. */
+.panel, .panel > *, .setup-strip > *, .clue-text-form > *, .words-actions > * { min-width: 0; }
+body.spymaster-mode .board-wrap { width: 100%; min-width: 0; }
+.word-card { overflow: hidden; }
+.word-card > span:first-child { justify-self: center; }
+@media (min-width: 921px) {
+  body.spymaster-mode .game-layout {
+    grid-template-columns: minmax(0, clamp(16rem, 20vw, 20rem)) minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+/* Keep complete words on each line; measured fitting handles the longest word. */
+.word-card > span:first-child {
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  line-height: 1.05;
+}
+
+
+.previous-clues-setting {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.previous-clues-setting input { flex: 0 0 auto; width: 1.1rem; height: 1.1rem; }
+body:is(.guessing-mode, .spymaster-mode) .score-card > .previous-clues {
+  grid-column: 1 / -1;
+  grid-row: 6;
+  margin-top: 0.4rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(255,255,255,0.35);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.previous-clues[hidden] { display: none; }
+
+
+
+
+#addWordsBtn { grid-column: 2; }
+.add-words-form { display: grid; gap: 0.55rem; margin-top: 0.8rem; }
+.add-words-form[hidden] { display: none; }
+.add-words-form label { font-size: 0.875rem; font-weight: 700; }
+.add-words-form textarea {
+  width: 100%; min-width: 0; resize: none; font: inherit;
+  padding: 0.6rem; border: 1px solid var(--line); border-radius: 8px;
+}
+.add-words-form p { margin: 0; font-size: 0.8rem; line-height: 1.4; }
+.add-words-actions { display: flex; gap: 0.5rem; }
+.add-words-actions button { flex: 1; }
+#addWordsStatus:empty { display: none; }
+
+.words-actions > .file-control { grid-column: 1; }
