@@ -106,6 +106,7 @@ let addingSessionWords = false;
 const els = {
   board: document.querySelector("#board"),
   appTitle: document.querySelector("#appTitle"),
+  christmasBanner: document.querySelector("#christmasBanner"),
   gameStatus: document.querySelector("#gameStatus"),
   gameLayout: document.querySelector(".game-layout"),
   scoreStrip: document.querySelector(".score-strip"),
@@ -1017,6 +1018,7 @@ function renderMode() {
   els.exitFullscreenBtn.hidden = !gameFullscreen;
   const enabled = isChristmasMode();
   document.body.classList.toggle("christmas-mode", enabled);
+  els.christmasBanner.hidden = !enabled || state.spymasterMode;
   els.newGameBtn.hidden = !state.spymasterMode;
   els.newSessionBtn.hidden = !state.spymasterMode;
   els.christmasModeBtn.hidden = !state.spymasterMode;
