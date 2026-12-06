@@ -4,9 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Pendy Codenames</title>
-    <link rel="stylesheet" href="styles.css?v=20261204-christmas-banner-trees1">
+    <link rel="stylesheet" href="styles.css?v=20261205-win-snowflakes1">
   </head>
   <body>
+    <div id="snowfall" class="snowfall" aria-hidden="true" hidden></div>
 
     <main class="app-shell">
       <div id="christmasBanner" class="christmas-banner" hidden>
@@ -124,6 +125,7 @@
             </div>
             <p class="setup-warning">Changing these will reset your words. Not available once new game begins.</p>
             <label class="previous-clues-setting"><input id="revealPreviousClues" type="checkbox"> Reveal previous clues</label>
+            <label class="previous-clues-setting"><input id="soundEffectsToggle" type="checkbox" checked> Sound effects</label>
           </div>
 
           <div class="clue-card">
@@ -184,6 +186,7 @@
 
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="app.js?v=20261204-christmas-banner1"></script>
+    <script src="sounds.js?v=20261205-game-audio1"></script>
+    <script src="app.js?v=20261205-game-audio1"></script>
   </body>
 </html>

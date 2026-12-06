@@ -1583,3 +1583,38 @@ body:is(.guessing-mode, .spymaster-mode) .score-card > .previous-clues {
   filter: drop-shadow(0 2px 1px #67491433);
 }
 .christmas-banner[hidden] { display: none; }
+
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.snowfall[hidden] { display: none; }
+.snowflake {
+  position: absolute;
+  left: var(--snow-x);
+  top: -12px;
+  width: var(--snow-size);
+  height: var(--snow-size);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff, #e4f1ffcc);
+  box-shadow: 0 0 3px #fff9, 0 1px 2px #597b9855;
+  opacity: var(--snow-opacity);
+  animation: snowflakeFall var(--snow-duration) linear var(--snow-delay) infinite;
+  will-change: transform;
+}
+@keyframes snowflakeFall {
+  from { transform: translate3d(0, -12px, 0); }
+  to { transform: translate3d(var(--snow-drift), calc(100dvh + 24px), 0); }
+}
+@media (prefers-reduced-motion: reduce) { .snowfall { display: none; } }
+
+.snowflake.snowflake-crystal {
+  background: url("assets/snowflake.svg") center / contain no-repeat;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 1px 1px #49728f80) drop-shadow(0 0 2px #fff8);
+}

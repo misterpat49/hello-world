@@ -46,6 +46,8 @@ const state = {
   boardSize: 5,
   assassinCount: 1,
   cards: [],
+  gameStartedAt: 0,
+  gameWonAt: 0,
   currentTeam: null,
   startingTeam: null,
   nextStartingTeam: null,
@@ -105,6 +107,7 @@ let addingSessionWords = false;
 
 const els = {
   board: document.querySelector("#board"),
+  snowfall: document.querySelector("#snowfall"),
   appTitle: document.querySelector("#appTitle"),
   christmasBanner: document.querySelector("#christmasBanner"),
   gameStatus: document.querySelector("#gameStatus"),
@@ -129,6 +132,7 @@ const els = {
   redClueHistory: document.querySelector("#redClueHistory"),
   blueClueHistory: document.querySelector("#blueClueHistory"),
   revealPreviousClues: document.querySelector("#revealPreviousClues"),
+  soundEffectsToggle: document.querySelector("#soundEffectsToggle"),
   blueClue: document.querySelector("#blueClue"),
   redMissedClues: document.querySelector("#redMissedClues"),
   blueMissedClues: document.querySelector("#blueMissedClues"),
@@ -517,6 +521,8 @@ function newGame({ preserveWordPool = false } = {}) {
     return;
   }
 
+  state.gameStartedAt = Date.now();
+  state.gameWonAt = 0;
   state.startingTeam = state.nextStartingTeam || (Math.random() > 0.5 ? "red" : "blue");
   state.nextStartingTeam = state.startingTeam === "red" ? "blue" : "red";
   state.currentTeam = state.startingTeam;
@@ -722,7 +728,7 @@ const selectionUndoKeys = [
   "settingsLocked", "currentClueText", "turnStarted", "wrongGuessThisTurn", "lastRevealedCardId",
   "assassinBlinking", "assassinRevealVisible", "selectedAssassinCardId",
   "clueLimit", "guessesThisTurn", "correctGuessesThisTurn", "missedClues", "gameOver", "gameOverReason", "winnerTeam",
-  "assassinLoserTeam", "gameWinRecorded", "sessionWins", "clueTurns", "statusText"
+  "assassinLoserTeam", "gameWinRecorded", "gameWonAt", "sessionWins", "clueTurns", "statusText"
 ];
 
 function unselectCard(card) {
@@ -761,6 +767,7 @@ function unselectCard(card) {
       state.winnerTeam = null;
       state.assassinLoserTeam = null;
       state.gameWinRecorded = false;
+      state.gameWonAt = 0;
       state.selectedAssassinCardId = null;
       state.assassinRevealVisible = false;
       state.assassinBlinking = false;
@@ -980,6 +987,46 @@ function scheduleScreenFit() {
 window.addEventListener("resize", scheduleScreenFit);
 window.visualViewport?.addEventListener("resize", scheduleScreenFit);
 
+let snowEventKey = "";
+let snowStopTimer = null;
+
+function stopSnowfall() {
+  window.clearTimeout(snowStopTimer);
+  snowStopTimer = null;
+  els.snowfall.hidden = true;
+  els.snowfall.replaceChildren();
+}
+
+function renderSnowfall() {
+  const winEvent = state.gameOver && Number(state.gameWonAt) > 0;
+  const startedAt = Number(winEvent ? state.gameWonAt : state.gameStartedAt) || 0;
+  const eventKey = `${winEvent ? "win" : "start"}:${startedAt}`;
+  const remaining = Math.min(20000, 20000 - (Date.now() - startedAt));
+  if (!startedAt || remaining <= 0 || window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) {
+    stopSnowfall();
+    return;
+  }
+  if (snowEventKey === eventKey && !els.snowfall.hidden) return;
+  window.clearTimeout(snowStopTimer);
+  snowEventKey = eventKey;
+  const flakes = document.createDocumentFragment();
+  for (let index = 0; index < 55; index += 1) {
+    const flake = document.createElement("span");
+    const crystal = index % 3 === 0;
+    flake.className = crystal ? "snowflake snowflake-crystal" : "snowflake";
+    flake.style.setProperty("--snow-x", `${Math.random() * 100}%`);
+    flake.style.setProperty("--snow-size", `${crystal ? 14 + Math.random() * 14 : 3 + Math.random() * 6}px`);
+    flake.style.setProperty("--snow-duration", `${5 + Math.random() * 6}s`);
+    flake.style.setProperty("--snow-delay", `${-Math.random() * 11}s`);
+    flake.style.setProperty("--snow-drift", `${-60 + Math.random() * 120}px`);
+    flake.style.setProperty("--snow-opacity", String(0.45 + Math.random() * 0.5));
+    flakes.append(flake);
+  }
+  els.snowfall.replaceChildren(flakes);
+  els.snowfall.hidden = false;
+  snowStopTimer = window.setTimeout(stopSnowfall, remaining);
+}
+
 function render() {
   renderGameRoom();
   renderMode();
@@ -988,6 +1035,8 @@ function render() {
   renderPanel();
   renderGameOverBanner();
   renderAssassinReveal();
+  renderSnowfall();
+  window.CodenamesAudio?.sync(state);
   scheduleGameSave();
   scheduleScreenFit();
 }
@@ -1163,6 +1212,7 @@ function renderPanel() {
   els.newGameWarning.hidden = !state.newGameWarningVisible;
   els.setupCard.hidden = !state.spymasterMode;
   els.revealPreviousClues.checked = state.revealPreviousClues;
+  els.soundEffectsToggle.checked = window.CodenamesAudio?.isEnabled() ?? true;
   els.clueCard.hidden = !state.spymasterMode;
   const clueNumberSelected = state.pendingGuessCount !== null || (state.turnStarted && state.clueLimit > 0);
   els.clueTextInput.disabled = state.gameOver || !state.cards.length || clueNumberSelected;
@@ -1249,6 +1299,7 @@ function updateGuessBadge(badge, isActive, guessesLeft) {
 
 function recordSessionWin(winner) {
   if (state.gameWinRecorded || !winner) return;
+  state.gameWonAt = Date.now();
   state.sessionWins[winner] += 1;
   state.gameWinRecorded = true;
 }
@@ -1408,6 +1459,9 @@ els.assassinCountSelect.addEventListener("change", (event) => {
   }
 });
 
+els.soundEffectsToggle.addEventListener("change", () => {
+  window.CodenamesAudio?.setEnabled(els.soundEffectsToggle.checked);
+});
 els.revealPreviousClues.addEventListener("change", () => {
   state.revealPreviousClues = els.revealPreviousClues.checked;
   render();
