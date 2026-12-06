@@ -4,10 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Pendy Codenames</title>
-    <link rel="stylesheet" href="styles.css?v=20261205-win-snowflakes1">
+    <link rel="stylesheet" href="styles.css?v=20261205-alternating-team-wins1">
   </head>
   <body>
     <div id="snowfall" class="snowfall" aria-hidden="true" hidden></div>
+    <div id="assassinReveal" class="assassin-reveal" role="status" hidden>
+      <strong id="assassinRevealWord" class="assassin-reveal-word"></strong>
+      <strong id="assassinRevealWinner" class="assassin-reveal-winner"></strong>
+    </div>
 
     <main class="app-shell">
       <div id="christmasBanner" class="christmas-banner" hidden>
@@ -65,10 +69,6 @@
         </div>
       </section>
 
-      <div id="assassinReveal" class="assassin-reveal" hidden>
-        <strong id="assassinRevealWord"></strong>
-      </div>
-
       <button id="exitFullscreenBtn" class="exit-fullscreen-button" type="button" hidden>Exit full screen</button>
       <section class="game-layout">
         <aside class="panel" aria-label="Game state">
@@ -91,10 +91,6 @@
               <small id="blueMissedClues" class="missed-clues">Missed clues: 0</small>
               <small id="blueClueHistory" class="previous-clues" aria-label="Previous clues" hidden></small>
             </button>
-          </div>
-          <div id="gameOverBanner" class="game-over-banner" hidden>
-            <strong id="gameOverTitle">Blue wins</strong>
-            <p id="gameOverDetail">The assassin was revealed.</p>
           </div>
           <p id="submittedClue" class="submitted-clue" hidden></p>
 
@@ -181,12 +177,17 @@
       </section>
 
 
+
     </main>
+          <div id="gameOverBanner" class="game-over-banner" hidden>
+            <strong id="gameOverTitle">Blue wins</strong>
+            <p id="gameOverDetail">The assassin was revealed.</p>
+          </div>
 
 
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="sounds.js?v=20261205-game-audio1"></script>
-    <script src="app.js?v=20261205-game-audio1"></script>
+    <script src="sounds.js?v=20261205-max-reveal-volume1"></script>
+    <script src="app.js?v=20261205-alternating-team-wins1"></script>
   </body>
 </html>

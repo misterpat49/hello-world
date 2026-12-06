@@ -2,6 +2,9 @@
 (() => {
   "use strict";
   const preferenceKey = "pendy-codenames-sound-enabled";
+  const masterVolume = 0.65;
+  // Unity peak after the shared output gain: full application volume for reveals.
+  const revealVolume = 1 / masterVolume;
   let enabled = true;
   try { enabled = localStorage.getItem(preferenceKey) !== "false"; } catch {}
   let context = null;
@@ -18,7 +21,7 @@
         context = new AudioContextClass();
         const compressor = context.createDynamicsCompressor();
         output = context.createGain();
-        output.gain.value = 0.28;
+        output.gain.value = masterVolume;
         output.connect(compressor);
         compressor.connect(context.destination);
       }
@@ -26,7 +29,7 @@
     } catch { /* Audio can be unavailable without affecting play. */ }
   }
 
-  function tone(frequency, offset, duration, volume = 0.3, type = "sine", endFrequency = null, mellow = false) {
+  function tone(frequency, offset, duration, volume = 0.3, type = "sine", endFrequency = null, mellow = false, sustain = false) {
     const start = context.currentTime + offset;
     const oscillator = context.createOscillator();
     const envelope = context.createGain();
@@ -35,6 +38,7 @@
     if (endFrequency) oscillator.frequency.exponentialRampToValueAtTime(endFrequency, start + duration);
     envelope.gain.setValueAtTime(0.0001, start);
     envelope.gain.exponentialRampToValueAtTime(Math.max(0.0001, volume), start + 0.014);
+    if (sustain) envelope.gain.setValueAtTime(volume, start + Math.max(0.02, duration - 0.22));
     envelope.gain.exponentialRampToValueAtTime(0.0001, start + duration);
     if (mellow) {
       const filter = context.createBiquadFilter();
@@ -56,38 +60,26 @@
     tone(frequency * 3, offset, duration * 0.32, volume * 0.1);
   }
 
-  function bahHumbug() {
-    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
-      wompWomp();
-      return;
-    }
-    try {
-      const speech = new window.SpeechSynthesisUtterance("Bah humbug!");
-      const voices = window.speechSynthesis.getVoices();
-      const voice = voices.find(item => /^en\b/i.test(item.lang) && item.localService)
-        || voices.find(item => /^en\b/i.test(item.lang));
-      if (voice) speech.voice = voice;
-      speech.lang = "en-US";
-      speech.rate = 0.8;
-      speech.pitch = 0.65;
-      speech.volume = 0.9;
-      window.speechSynthesis.speak(speech);
-    } catch { wompWomp(); }
-  }
-
-  function wompWomp() {
-    tone(196, 0, 0.55, 0.38, "sawtooth", 98, true);
-    tone(174.61, 0.6, 0.95, 0.38, "sawtooth", 65.41, true);
+  function blackCardBuzz() {
+    tone(130.81, 0, 2.4, 0.5, "sawtooth", null, false, true);
+    tone(65.41, 0, 2.4, 0.18, "square", null, false, true);
   }
 
   function victory(christmas) {
     if (christmas) {
-      // Opening phrase of the traditional Jingle Bells melody, played on bells.
-      const melody = [[659.25,.18],[659.25,.18],[659.25,.36],[659.25,.18],[659.25,.18],[659.25,.36],
-        [659.25,.18],[783.99,.18],[523.25,.27],[587.33,.09],[659.25,.64]];
+      // Full traditional Jingle Bells chorus, with a bell-chord finish.
+      const C = 523.25, D = 587.33, E = 659.25, F = 698.46, G = 783.99;
+      const opening = [[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4]];
+      const middle = [[F,1],[F,1],[F,1],[F,1],[F,1],[E,1],[E,1],[E,.5],[E,.5],[D,1],[D,1],[E,1],[D,2],[G,2]];
+      const ending = [[F,1],[F,1],[F,1],[F,1],[F,1],[E,1],[E,1],[E,.5],[E,.5],[G,1],[G,1],[F,1],[D,1],[C,4]];
+      const melody = [...opening, ...middle, ...opening, ...ending];
       let offset = 0;
-      melody.forEach(([frequency, beat]) => { bell(frequency, offset, beat + 0.35, 0.27); offset += beat; });
-      [523.25, 659.25, 783.99].forEach(frequency => bell(frequency, offset, 1.2, 0.15));
+      melody.forEach(([frequency, beats]) => {
+        const duration = beats * 0.19;
+        bell(frequency, offset, duration + 0.3, 0.35);
+        offset += duration;
+      });
+      [C, E, G, C * 2].forEach(frequency => bell(frequency, offset, 1.5, 0.2));
     } else {
       [523.25, 659.25, 783.99, 1046.5, 880, 1046.5, 1318.51].forEach((frequency, index) =>
         tone(frequency, index * 0.14, index === 6 ? 0.85 : 0.3, 0.3, "triangle"));
@@ -100,10 +92,10 @@
     const perform = () => {
       if (!enabled || context.state !== "running") return;
       try {
-        if (effect === "assassin") christmas ? bahHumbug() : wompWomp();
+        if (effect === "assassin") blackCardBuzz();
         else if (effect === "victory") victory(christmas);
-        else if (christmas) { bell(1046.5, 0, 0.45, 0.2); bell(1318.51, 0.09, 0.6, 0.2); }
-        else { tone(783.99, 0, 0.25, 0.25); tone(1046.5, 0.08, 0.4, 0.24); }
+        else if (christmas) { bell(1046.5, 0, 0.45, revealVolume); bell(1318.51, 0.09, 0.6, revealVolume); }
+        else { tone(783.99, 0, 0.25, revealVolume); tone(1046.5, 0.08, 0.4, revealVolume); }
       } catch { /* Keep audio failures separate from game state. */ }
     };
     if (context.state === "suspended") context.resume().then(perform).catch(() => {});
@@ -126,9 +118,8 @@
   function setEnabled(value) {
     enabled = Boolean(value);
     try { localStorage.setItem(preferenceKey, String(enabled)); } catch {}
-    if (output && context) output.gain.setTargetAtTime(enabled ? 0.28 : 0, context.currentTime, 0.025);
+    if (output && context) output.gain.setTargetAtTime(enabled ? masterVolume : 0, context.currentTime, 0.025);
     if (enabled) unlock();
-    else window.speechSynthesis?.cancel();
   }
 
   window.CodenamesAudio = { sync, unlock, setEnabled, isEnabled: () => enabled };

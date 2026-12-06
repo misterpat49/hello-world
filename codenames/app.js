@@ -128,6 +128,7 @@ const els = {
   endTurnBtn: document.querySelector("#endTurnBtn"),
   assassinReveal: document.querySelector("#assassinReveal"),
   assassinRevealWord: document.querySelector("#assassinRevealWord"),
+  assassinRevealWinner: document.querySelector("#assassinRevealWinner"),
   redClue: document.querySelector("#redClue"),
   redClueHistory: document.querySelector("#redClueHistory"),
   blueClueHistory: document.querySelector("#blueClueHistory"),
@@ -851,7 +852,7 @@ function revealCard(cardId) {
   else state.wrongGuessThisTurn = true;
 
   if (card.role === "assassin") {
-    const animationVersion = ++assassinAnimationVersion;
+    assassinAnimationVersion += 1;
     const winner = state.currentTeam === "red" ? "blue" : "red";
     state.assassinLoserTeam = state.currentTeam;
     state.winnerTeam = winner;
@@ -862,20 +863,6 @@ function revealCard(cardId) {
     state.gameOver = true;
     recordSessionWin(winner);
     setStatus(`${TEAM_LABELS[state.assassinLoserTeam]} selected the black word and ruined the fun for everyone! ${TEAM_LABELS[winner]} wins.`);
-    window.setTimeout(() => {
-      if (state.selectedAssassinCardId === card.id && assassinAnimationVersion === animationVersion) {
-        state.assassinRevealVisible = false;
-        state.assassinBlinking = true;
-        render();
-      }
-    }, 1600);
-    window.setTimeout(() => {
-      if (state.selectedAssassinCardId === card.id && assassinAnimationVersion === animationVersion) {
-        state.assassinRevealVisible = false;
-        state.assassinBlinking = false;
-        render();
-      }
-    }, 4120);
   } else if (remaining("red") === 0 || remaining("blue") === 0) {
     const winner = remaining("red") === 0 ? "red" : "blue";
     state.winnerTeam = winner;
@@ -957,6 +944,8 @@ function scheduleScreenFit() {
     const viewport = window.visualViewport;
     const width = viewport?.width || window.innerWidth;
     const height = viewport?.height || window.innerHeight;
+    const winnerBarHeight = els.gameOverBanner.hidden ? 0 : els.gameOverBanner.offsetHeight + 12;
+    const contentHeight = Math.max(1, height - winnerBarHeight);
     // Keep a useful layout width, then fit the complete layout into the viewport.
     const layoutWidth = Math.max(640, width - 16);
     shell.style.setProperty("--layout-width", `${layoutWidth}px`);
@@ -974,41 +963,31 @@ function scheduleScreenFit() {
         : shell.offsetHeight - boardHeight;
       const rowGap = parseFloat(getComputedStyle(els.board).rowGap) || 0;
       const minimumBoardHeight = state.boardSize * 56 + (state.boardSize - 1) * rowGap;
-      const availableHeight = Math.max(minimumBoardHeight, height - 12 - overhead);
+      const availableHeight = Math.max(minimumBoardHeight, contentHeight - 12 - overhead);
       shell.style.setProperty("--fit-board-height", `${availableHeight}px`);
       shell.classList.add("wide-board");
     }
     fitCardLabels();
     const naturalHeight = shell.offsetHeight;
-    const scale = Math.min(1, (width - 8) / layoutWidth, (height - 8) / Math.max(1, naturalHeight));
+    const scale = Math.min(1, (width - 8) / layoutWidth, (contentHeight - 8) / Math.max(1, naturalHeight));
     shell.style.setProperty("--screen-scale", String(Math.max(0.01, scale)));
+    fitAssassinRevealText();
   });
 }
 window.addEventListener("resize", scheduleScreenFit);
 window.visualViewport?.addEventListener("resize", scheduleScreenFit);
 
-let snowEventKey = "";
-let snowStopTimer = null;
-
 function stopSnowfall() {
-  window.clearTimeout(snowStopTimer);
-  snowStopTimer = null;
   els.snowfall.hidden = true;
   els.snowfall.replaceChildren();
 }
 
 function renderSnowfall() {
-  const winEvent = state.gameOver && Number(state.gameWonAt) > 0;
-  const startedAt = Number(winEvent ? state.gameWonAt : state.gameStartedAt) || 0;
-  const eventKey = `${winEvent ? "win" : "start"}:${startedAt}`;
-  const remaining = Math.min(20000, 20000 - (Date.now() - startedAt));
-  if (!startedAt || remaining <= 0 || window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) {
+  if (!isChristmasMode() || window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) {
     stopSnowfall();
     return;
   }
-  if (snowEventKey === eventKey && !els.snowfall.hidden) return;
-  window.clearTimeout(snowStopTimer);
-  snowEventKey = eventKey;
+  if (!els.snowfall.hidden) return;
   const flakes = document.createDocumentFragment();
   for (let index = 0; index < 55; index += 1) {
     const flake = document.createElement("span");
@@ -1024,7 +1003,6 @@ function renderSnowfall() {
   }
   els.snowfall.replaceChildren(flakes);
   els.snowfall.hidden = false;
-  snowStopTimer = window.setTimeout(stopSnowfall, remaining);
 }
 
 function render() {
@@ -1109,9 +1087,7 @@ function renderBoard() {
     const needsCount = state.spymasterMode && countWarningCardId === card.id && state.clueLimit <= 0;
     const button = document.createElement(confirmingBlackWord ? "div" : "button");
     button.dataset.cardId = card.id;
-    const isWinningWord = state.gameOver && card.role === state.winnerTeam;
-    const isSelectedAssassin = state.assassinBlinking && card.id === state.selectedAssassinCardId;
-    const isAssassinFinaleCard = state.assassinBlinking && state.gameOverReason === "assassin";
+    const isWinningWord = state.gameOver && state.gameOverReason !== "assassin" && card.role === state.winnerTeam;
     const showRoleColor = card.revealed || state.gameOver || state.spymasterMode;
     const wasUnchosen = (state.gameOver || state.spymasterMode) && !card.revealed;
     button.type = "button";
@@ -1123,14 +1099,11 @@ function renderBoard() {
       wasUnchosen ? "unchosen" : "",
       card.revealed ? "selected-word" : "",
       state.swapMode ? "swap-selectable" : "",
-      isAssassinFinaleCard ? "assassin-finale" : "",
-      isSelectedAssassin ? "finale-assassin" : "",
-      isAssassinFinaleCard && !isSelectedAssassin ? `finale-winner finale-${state.winnerTeam}` : "",
       card.id === state.lastRevealedCardId ? "just-revealed" : "",
       isWinningWord ? `winner-blink winner-${card.role}` : ""
     ].filter(Boolean).join(" ");
     const wordText = document.createElement("span");
-    wordText.textContent = needsCount ? "Submit a clue count" : confirmingBlackWord ? card.word : isAssassinFinaleCard && !isSelectedAssassin ? "" : card.word;
+    wordText.textContent = needsCount ? "Submit a clue count" : card.word;
     button.append(wordText);
 
     if (confirmingBlackWord) {
@@ -1351,7 +1324,7 @@ function cancelNewSession() {
 }
 
 function renderGameOverBanner() {
-  els.gameOverBanner.hidden = !state.gameOver;
+  els.gameOverBanner.hidden = !state.gameOver || blackFinaleActive();
   if (!state.gameOver) return;
 
   els.gameOverTitle.className = state.winnerTeam || "";
@@ -1363,11 +1336,60 @@ function renderGameOverBanner() {
   }
 }
 
+const BLACK_FINALE_DURATION = 4800;
+let blackFinaleTimer = null;
+let blackFinaleKey = "";
+
+function blackFinaleActive() {
+  return state.gameOver && state.gameOverReason === "assassin" && state.gameWonAt > 0
+    && Date.now() - state.gameWonAt < BLACK_FINALE_DURATION;
+}
+
+function fitAssassinRevealText() {
+  if (els.assassinReveal.hidden) return;
+  const overlayStyle = getComputedStyle(els.assassinReveal);
+  const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  const height = (els.assassinReveal.clientHeight - parseFloat(overlayStyle.paddingTop)
+    - parseFloat(overlayStyle.paddingBottom) - (reducedMotion ? parseFloat(overlayStyle.rowGap) : 0)) / (reducedMotion ? 2 : 1);
+  for (const label of [els.assassinRevealWord, els.assassinRevealWinner]) {
+    let low = 1;
+    let high = Math.max(1, height / 1.05);
+    for (let step = 0; step < 13; step += 1) {
+      const mid = (low + high) / 2;
+      label.style.fontSize = `${mid}px`;
+      if (label.scrollWidth <= label.clientWidth && label.scrollHeight <= height) low = mid;
+      else high = mid;
+    }
+    label.style.fontSize = `${low}px`;
+  }
+}
+
 function renderAssassinReveal() {
-  const selectedCard = state.cards.find((card) => card.id === state.selectedAssassinCardId);
-  els.assassinReveal.hidden = !(state.assassinRevealVisible && selectedCard);
+  const selectedCard = state.cards.find(card => card.id === state.selectedAssassinCardId);
+  const visible = blackFinaleActive() && Boolean(selectedCard);
+  els.assassinReveal.hidden = !visible;
   els.assassinReveal.className = `assassin-reveal ${state.winnerTeam || ""}`.trim();
-  els.assassinRevealWord.textContent = selectedCard ? selectedCard.word : "";
+  els.assassinRevealWord.textContent = selectedCard ? selectedCard.word.toLocaleUpperCase() : "";
+  els.assassinRevealWinner.textContent = state.winnerTeam ? `${teamLabel(state.winnerTeam).toLocaleUpperCase()} TEAM WINS` : "";
+  if (!visible) {
+    window.clearTimeout(blackFinaleTimer);
+    blackFinaleTimer = null;
+    blackFinaleKey = "";
+    return;
+  }
+  fitAssassinRevealText();
+  const key = `${state.selectedAssassinCardId}:${state.gameWonAt}`;
+  if (key !== blackFinaleKey) {
+    window.clearTimeout(blackFinaleTimer);
+    blackFinaleKey = key;
+    blackFinaleTimer = window.setTimeout(() => {
+      if (blackFinaleKey !== key) return;
+      blackFinaleKey = "";
+      state.assassinRevealVisible = false;
+      state.assassinBlinking = false;
+      render();
+    }, Math.max(1, BLACK_FINALE_DURATION - (Date.now() - state.gameWonAt)));
+  }
 }
 
 function sessionWordKey(word) {
