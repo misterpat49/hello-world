@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Pendy Codenames</title>
-    <link rel="stylesheet" href="styles.css?v=20261205-alternating-team-wins1">
+    <link rel="stylesheet" href="styles.css?v=20261205-black-word-restored1">
   </head>
   <body>
     <div id="snowfall" class="snowfall" aria-hidden="true" hidden></div>
@@ -12,6 +12,7 @@
       <strong id="assassinRevealWord" class="assassin-reveal-word"></strong>
       <strong id="assassinRevealWinner" class="assassin-reveal-winner"></strong>
     </div>
+
 
     <main class="app-shell">
       <div id="christmasBanner" class="christmas-banner" hidden>
@@ -74,6 +75,7 @@
         <aside class="panel" aria-label="Game state">
           <div class="score-strip">
             <button id="redScoreCard" class="score-card red" type="button">
+              <span id="redResult" class="score-result" aria-live="polite" hidden></span>
               <span id="redScoreLabel">Red</span>
               <strong id="redRemaining">0</strong>
               <em id="redClue" class="team-clue guess-badge" hidden></em>
@@ -83,6 +85,7 @@
               <small id="redClueHistory" class="previous-clues" aria-label="Previous clues" hidden></small>
             </button>
             <button id="blueScoreCard" class="score-card blue" type="button">
+              <span id="blueResult" class="score-result" aria-live="polite" hidden></span>
               <span id="blueScoreLabel">Blue</span>
               <strong id="blueRemaining">0</strong>
               <em id="blueClue" class="team-clue guess-badge" hidden></em>
@@ -122,6 +125,14 @@
             <p class="setup-warning">Changing these will reset your words. Not available once new game begins.</p>
             <label class="previous-clues-setting"><input id="revealPreviousClues" type="checkbox"> Reveal previous clues</label>
             <label class="previous-clues-setting"><input id="soundEffectsToggle" type="checkbox" checked> Sound effects</label>
+            <div class="shot-settings">
+              <label class="previous-clues-setting"><input id="takeAShot" type="checkbox"> Take a shot</label>
+              <label class="shots-count-setting">Glasses per team
+                <select id="shotsPerTeam" aria-label="Shot glasses per team">
+                  <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+                </select>
+              </label>
+            </div>
           </div>
 
           <div class="clue-card">
@@ -173,6 +184,7 @@
 
         <section class="board-wrap" aria-label="Word board">
           <div id="board" class="board" aria-live="polite"></div>
+
         </section>
       </section>
 
@@ -187,7 +199,7 @@
 
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="sounds.js?v=20261205-max-reveal-volume1"></script>
-    <script src="app.js?v=20261205-alternating-team-wins1"></script>
+    <script src="sounds.js?v=20261205-quieter-buzz1"></script>
+    <script src="app.js?v=20261205-black-word-restored1"></script>
   </body>
 </html>

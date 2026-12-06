@@ -58,6 +58,9 @@ const state = {
   settingsLocked: false,
   currentClueText: "",
   revealPreviousClues: false,
+  takeAShot: false,
+  shotsPerTeam: 1,
+  shotCardIds: { red: [], blue: [] },
   clueHistory: { red: [], blue: [] },
   turnStarted: false,
   wrongGuessThisTurn: false,
@@ -119,7 +122,9 @@ const els = {
   clueCard: document.querySelector(".clue-card"),
   wordsCard: document.querySelector(".words-card"),
   redScoreCard: document.querySelector("#redScoreCard"),
+  redResult: document.querySelector("#redResult"),
   blueScoreCard: document.querySelector("#blueScoreCard"),
+  blueResult: document.querySelector("#blueResult"),
   redScoreLabel: document.querySelector("#redScoreLabel"),
   blueScoreLabel: document.querySelector("#blueScoreLabel"),
   redGuessBadge: document.querySelector("#redGuessBadge"),
@@ -134,6 +139,8 @@ const els = {
   blueClueHistory: document.querySelector("#blueClueHistory"),
   revealPreviousClues: document.querySelector("#revealPreviousClues"),
   soundEffectsToggle: document.querySelector("#soundEffectsToggle"),
+  takeAShot: document.querySelector("#takeAShot"),
+  shotsPerTeam: document.querySelector("#shotsPerTeam"),
   blueClue: document.querySelector("#blueClue"),
   redMissedClues: document.querySelector("#redMissedClues"),
   blueMissedClues: document.querySelector("#blueMissedClues"),
@@ -256,6 +263,11 @@ function applyGameState(savedState) {
   Object.assign(state, localViewState);
   if (!Array.isArray(state.words) || !state.words.length) state.words = [...SAMPLE_WORDS];
   if (!Array.isArray(state.sessionAddedWords)) state.sessionAddedWords = [];
+  state.shotsPerTeam = Math.max(1, Math.min(4, Math.floor(Number(savedState.shotsPerTeam) || 1)));
+  state.shotCardIds = Object.fromEntries(["red", "blue"].map(team => {
+    const ids = savedState.shotCardIds?.[team];
+    return [team, [...new Set(Array.isArray(ids) ? ids : ids ? [ids] : [])].slice(0, state.shotsPerTeam)];
+  }));
   if (!state.sessionWins) state.sessionWins = { red: 0, blue: 0 };
   if (!state.clueTurns) state.clueTurns = { red: 0, blue: 0 };
   state.missedClues = { red: 0, blue: 0, ...savedState.missedClues };
@@ -510,6 +522,24 @@ function localizeText(text) {
     .replace(/\bblack word\b/g, "naughty word");
 }
 
+function assignShotCards(reset = false) {
+  if (reset) state.shotCardIds = { red: [], blue: [] };
+  if (!state.takeAShot) return;
+  for (const team of ["red", "blue"]) {
+    const teamCards = state.cards.filter(card => card.role === team);
+    const previous = state.shotCardIds[team];
+    const ids = [...new Set(Array.isArray(previous) ? previous : previous ? [previous] : [])]
+      .filter(id => teamCards.some(card => card.id === id)).slice(0, state.shotsPerTeam);
+    while (ids.length < Math.min(state.shotsPerTeam, teamCards.length)) {
+      const available = teamCards.filter(card => !ids.includes(card.id));
+      const unrevealed = available.filter(card => !card.revealed);
+      const candidates = unrevealed.length ? unrevealed : available;
+      ids.push(candidates[Math.floor(Math.random() * candidates.length)].id);
+    }
+    state.shotCardIds[team] = ids;
+  }
+}
+
 function newGame({ preserveWordPool = false } = {}) {
   closeAddWords();
   if (!preserveWordPool) state.christmasWordsOnly = false;
@@ -569,6 +599,8 @@ function newGame({ preserveWordPool = false } = {}) {
     revealed: false,
     revealedBy: null
   }));
+
+  assignShotCards(true);
 
   setStatus(`${TEAM_LABELS[state.startingTeam]} starts and has ${getRoleCounts(state.boardSize, state.startingTeam, state.assassinCount)[state.startingTeam]} words.`);
   render();
@@ -906,12 +938,13 @@ function fitCardLabels() {
     const paddingX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
     const paddingY = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
     const actions = card.querySelector(".black-word-actions");
+    const shot = card.querySelector(".shot-glass");
     const extraHeight = (actions?.offsetHeight || 0) + (actions ? 8 : 0);
     const width = Math.max(1, card.clientWidth - paddingX - 12);
     const height = Math.max(1, card.clientHeight - paddingY - extraHeight - 12);
     label.style.maxWidth = `${width}px`;
     label.style.width = `${width}px`;
-    return [{ card, label, width, height }];
+    return [{ card, label, shot, width, height }];
   });
   if (!entries.length) return;
   // One size for the entire board: every word and every wrapped line must fit.
@@ -920,6 +953,10 @@ function fitCardLabels() {
       label.style.fontSize = `${size}px`;
       card.style.setProperty("--card-word-font", `${size}px`);
     });
+    entries.forEach(({ label, shot }) => {
+      label.style.translate = shot ? `0 -${(shot.offsetHeight + 6) / 2}px` : "";
+      if (shot) shot.style.top = `calc(50% + ${(label.offsetHeight + 6) / 2}px)`;
+    });
 
   };
   let low = 1;
@@ -927,8 +964,8 @@ function fitCardLabels() {
   for (let step = 0; step < 12; step += 1) {
     const mid = (low + high) / 2;
     applySize(mid);
-    const allFit = entries.every(({ label, width, height }) =>
-      label.scrollWidth <= width + 0.5 && label.scrollHeight <= height + 0.5);
+    const allFit = entries.every(({ label, shot, width, height }) =>
+      label.scrollWidth <= width + 0.5 && label.scrollHeight <= height - (shot ? shot.offsetHeight + 6 : 0) + 0.5);
     if (allFit) low = mid;
     else high = mid;
   }
@@ -968,6 +1005,7 @@ function scheduleScreenFit() {
       shell.classList.add("wide-board");
     }
     fitCardLabels();
+    fitScoreResults();
     const naturalHeight = shell.offsetHeight;
     const scale = Math.min(1, (width - 8) / layoutWidth, (contentHeight - 8) / Math.max(1, naturalHeight));
     shell.style.setProperty("--screen-scale", String(Math.max(0.01, scale)));
@@ -1089,6 +1127,8 @@ function renderBoard() {
     button.dataset.cardId = card.id;
     const isWinningWord = state.gameOver && state.gameOverReason !== "assassin" && card.role === state.winnerTeam;
     const showRoleColor = card.revealed || state.gameOver || state.spymasterMode;
+    const isShotWord = state.takeAShot && ["red", "blue"].includes(card.role) && state.shotCardIds[card.role]?.includes(card.id);
+    const showShotGlass = isShotWord && (state.spymasterMode || card.revealed);
     const wasUnchosen = (state.gameOver || state.spymasterMode) && !card.revealed;
     button.type = "button";
     button.className = [
@@ -1105,6 +1145,14 @@ function renderBoard() {
     const wordText = document.createElement("span");
     wordText.textContent = needsCount ? "Submit a clue count" : card.word;
     button.append(wordText);
+    if (showShotGlass) {
+      const shot = document.createElement("img");
+      shot.className = "shot-glass";
+      shot.src = "assets/shot-glass.svg";
+      shot.alt = "";
+      shot.setAttribute("aria-hidden", "true");
+      button.append(shot);
+    }
 
     if (confirmingBlackWord) {
       button.setAttribute("role", "group");
@@ -1131,7 +1179,7 @@ function renderBoard() {
     if (!confirmingBlackWord) button.setAttribute("aria-pressed", String(Boolean(card.revealed)));
     button.setAttribute("aria-label", confirmingBlackWord
       ? `End game confirmation for ${card.word}`
-      : `${card.word}${showRoleColor ? `, ${roleName(card.role)}` : ""}${card.revealed ? ", selected, click to unselect" : ""}`);
+      : `${card.word}${showRoleColor ? `, ${roleName(card.role)}` : ""}${card.revealed ? ", selected, click to unselect" : ""}${showShotGlass ? ", take a shot" : ""}`);
     if (!confirmingBlackWord) button.addEventListener("click", () => revealCard(card.id));
     fragment.append(button);
   });
@@ -1186,6 +1234,8 @@ function renderPanel() {
   els.setupCard.hidden = !state.spymasterMode;
   els.revealPreviousClues.checked = state.revealPreviousClues;
   els.soundEffectsToggle.checked = window.CodenamesAudio?.isEnabled() ?? true;
+  els.takeAShot.checked = state.takeAShot;
+  els.shotsPerTeam.value = String(state.shotsPerTeam);
   els.clueCard.hidden = !state.spymasterMode;
   const clueNumberSelected = state.pendingGuessCount !== null || (state.turnStarted && state.clueLimit > 0);
   els.clueTextInput.disabled = state.gameOver || !state.cards.length || clueNumberSelected;
@@ -1243,11 +1293,21 @@ function renderScoreCards() {
   els.blueScoreCard.classList.toggle("score-count-reminder", Boolean(needsSubmittedCount && state.currentTeam === "blue"));
 
   for (const team of ["red", "blue"]) {
+    const winner = state.gameOver && state.winnerTeam === team;
+    const loser = state.gameOver && Boolean(state.winnerTeam) && state.winnerTeam !== team;
+    const coal = loser && state.gameOverReason === "assassin";
+    const card = els[`${team}ScoreCard`];
+    const result = els[`${team}Result`];
+    card.classList.toggle("game-result", Boolean(winner || loser));
+    card.classList.toggle("game-winner", Boolean(winner));
+    card.classList.toggle("game-coal", Boolean(coal));
+    result.hidden = !winner && !loser;
+    result.textContent = winner ? `${teamLabel(team).toLocaleUpperCase()} WINS` : coal ? "A LUMP OF COAL\nIN THE STOCKING" : loser ? "BAH HUMBUG" : "";
     const history = els[`${team}ClueHistory`];
     const previousClues = state.clueHistory[team];
     history.hidden = !state.revealPreviousClues || previousClues.length === 0;
     history.textContent = previousClues.map(entry =>
-      `${entry.clue.toLocaleUpperCase()} · ${entry.number ?? "—"}`).join("\n");
+      `${entry.clue.toLocaleUpperCase()} · ${entry.number ?? "—"}`).join("  /  ");
     const clue = els[`${team}Clue`];
     clue.hidden = state.currentTeam !== team || !state.turnStarted || !state.currentClueText;
     clue.textContent = state.currentClueText ? state.currentClueText.toLocaleUpperCase() : "";
@@ -1324,7 +1384,7 @@ function cancelNewSession() {
 }
 
 function renderGameOverBanner() {
-  els.gameOverBanner.hidden = !state.gameOver || blackFinaleActive();
+  els.gameOverBanner.hidden = true;
   if (!state.gameOver) return;
 
   els.gameOverTitle.className = state.winnerTeam || "";
@@ -1343,6 +1403,22 @@ let blackFinaleKey = "";
 function blackFinaleActive() {
   return state.gameOver && state.gameOverReason === "assassin" && state.gameWonAt > 0
     && Date.now() - state.gameWonAt < BLACK_FINALE_DURATION;
+}
+
+function fitScoreResults() {
+  for (const team of ["red", "blue"]) {
+    const label = els[`${team}Result`];
+    if (label.hidden) continue;
+    let low = 1;
+    let high = label.clientHeight;
+    for (let step = 0; step < 12; step += 1) {
+      const mid = (low + high) / 2;
+      label.style.fontSize = `${mid}px`;
+      if (label.scrollWidth <= label.clientWidth && label.scrollHeight <= label.clientHeight) low = mid;
+      else high = mid;
+    }
+    label.style.fontSize = `${low}px`;
+  }
 }
 
 function fitAssassinRevealText() {
@@ -1481,6 +1557,20 @@ els.assassinCountSelect.addEventListener("change", (event) => {
   }
 });
 
+els.takeAShot.addEventListener("change", () => {
+  if (!state.spymasterMode) return;
+  state.takeAShot = els.takeAShot.checked;
+  assignShotCards();
+  render();
+  saveGameStateNow();
+});
+els.shotsPerTeam.addEventListener("change", () => {
+  if (!state.spymasterMode) return;
+  state.shotsPerTeam = Math.max(1, Math.min(4, Math.floor(Number(els.shotsPerTeam.value) || 1)));
+  assignShotCards();
+  render();
+  saveGameStateNow();
+});
 els.soundEffectsToggle.addEventListener("change", () => {
   window.CodenamesAudio?.setEnabled(els.soundEffectsToggle.checked);
 });
